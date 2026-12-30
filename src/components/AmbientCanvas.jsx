@@ -12,7 +12,11 @@ void main() {
 // Palette: #20212B (obsidian), #2D4354 (slate teal), #534145 (smoked umber),
 //          #73766A (sage), #9E6752 (terracotta copper), #FED7A5 (champagne gold).
 const FRAG_SRC = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 
 uniform vec2 u_res;
 uniform float u_time;
@@ -21,10 +25,12 @@ uniform vec2 u_mousePrev;
 uniform float u_scroll;
 uniform float u_loadPhase;
 
+// fp16-safe periodic hash (max intermediate < 400 -> eliminates mobile Mali/Adreno banding & shards)
 float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
+  p = mod(p, 64.0);
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 3.33);
+  return fract((p3.x + p3.y) * p3.z);
 }
 
 float noise(vec2 p) {
@@ -44,7 +50,7 @@ float fbm(vec2 p) {
   mat2 rot = mat2(0.82, -0.57, 0.57, 0.82);
   for (int i = 0; i < 4; i++) {
     v += amp * noise(p);
-    p = rot * p * 1.92 + vec2(12.7, 21.3);
+    p = rot * p * 1.92 + vec2(3.7, 5.3);
     amp *= 0.46;
   }
   return v;
@@ -73,10 +79,13 @@ float silkSurface(vec2 p, float t, out vec2 warpOut) {
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res.xy;
   float aspect = u_res.x / max(u_res.y, 1.0);
-  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+  vec2 uvScale = aspect < 0.72
+    ? vec2(0.72, 0.72 / max(aspect, 0.35))
+    : vec2(aspect, 1.0);
+  vec2 p = (uv - 0.5) * uvScale;
 
-  vec2 mCurr = (u_mouse - 0.5) * vec2(aspect, 1.0);
-  vec2 mPrev = (u_mousePrev - 0.5) * vec2(aspect, 1.0);
+  vec2 mCurr = (u_mouse - 0.5) * uvScale;
+  vec2 mPrev = (u_mousePrev - 0.5) * uvScale;
   float blobDist = sdSegment(p, mPrev, mCurr);
   float cursorBlob = exp(-blobDist * blobDist * 28.0);
   float cursorHalo = exp(-blobDist * 5.2);
@@ -179,10 +188,10 @@ export default function AmbientCanvas({ loading = false, paused = false }) {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const resize = () => {
-      // 0.68x internal scale preserves exact sculpted silk folds while cutting pixel count ~4.9x
-      const scale = 0.68;
-      canvas.width = Math.max(480, Math.floor(window.innerWidth * scale));
-      canvas.height = Math.max(300, Math.floor(window.innerHeight * scale));
+      // Preserve true portrait aspect on mobile (floor 220 instead of 480) & 0.68x scale on desktop
+      const scale = window.innerWidth < 768 ? 0.55 : 0.68;
+      canvas.width = Math.max(220, Math.floor(window.innerWidth * scale));
+      canvas.height = Math.max(220, Math.floor(window.innerHeight * scale));
       if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
     };
     resize();
