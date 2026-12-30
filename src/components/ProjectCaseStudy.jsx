@@ -351,14 +351,21 @@ export default function ProjectCaseStudy({
     setIsDragging(true);
   };
 
-  const onGalleryWheel = (e) => {
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now - wheelLockRef.current < 440) return;
-    wheelLockRef.current = now;
-    scrollGalleryBy(e.deltaX > 0 ? 1 : -1);
-  };
+  // Native non-passive wheel listener so e.preventDefault() works cleanly without passive-listener warnings
+  useEffect(() => {
+    const el = trackWrapRef.current;
+    if (!el) return;
+    const handleWheel = (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - wheelLockRef.current < 440) return;
+      wheelLockRef.current = now;
+      scrollGalleryBy(e.deltaX > 0 ? 1 : -1);
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, [scrollGalleryBy]);
 
   const handleCopyShareLink = async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}#project/${project.id}`;
@@ -483,7 +490,6 @@ export default function ProjectCaseStudy({
       <div
         ref={trackWrapRef}
         onPointerDown={onGalleryPointerDown}
-        onWheel={onGalleryWheel}
         className={`relative w-full mb-16 select-none touch-pan-y ${
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}

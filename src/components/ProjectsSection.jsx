@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ChevronLeft, ChevronRight, LayoutGrid, Rows3 } from 'lucide-react';
 import { PROJECTS } from '../data/profile';
 import ProjectArtwork from './ProjectArtwork';
@@ -141,6 +142,9 @@ export default function ProjectsSection({
   });
   const wheelLock = useRef(0);
   const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const virtualIndexRef = useRef(virtualIndex);
+  virtualIndexRef.current = virtualIndex;
 
   // Measure responsive card width (+10% larger: max 792px on desktop) & container inset
   useEffect(() => {
@@ -375,41 +379,80 @@ export default function ProjectsSection({
     };
   }, [viewMode, onMorphStateChange]);
 
+  // Synchronously rebase clone index (< N or >= 2*N) back into canonical middle copy [N..2*N-1]
+  // with zero visual jump, zero child transition flicker, and mid-flight pixel preservation.
+  const rebaseToMiddle = useCallback(
+    (preserveMidFlight = false) => {
+      const v = virtualIndexRef.current;
+      if (v >= N && v < 2 * N) return v;
+      const norm = N + (((v % N) + N) % N);
+      const trackEl = trackRef.current;
+      if (!trackEl) {
+        virtualIndexRef.current = norm;
+        setVirtualIndex(norm);
+        return norm;
+      }
+
+      let rebasedTx = null;
+      if (preserveMidFlight) {
+        try {
+          const curTx = new DOMMatrix(window.getComputedStyle(trackEl).transform).m41;
+          if (Number.isFinite(curTx)) {
+            rebasedTx = curTx - (norm - v) * stride;
+          }
+        } catch {}
+      }
+
+      trackEl.classList.add('shelf-track-rebasing');
+      virtualIndexRef.current = norm;
+      flushSync(() => {
+        setVirtualIndex(norm);
+      });
+      if (rebasedTx !== null) {
+        trackEl.style.transform = `translate3d(${rebasedTx.toFixed(2)}px, 0, 0)`;
+      }
+      void trackEl.offsetWidth;
+      trackEl.classList.remove('shelf-track-rebasing');
+      return norm;
+    },
+    [N, stride]
+  );
+
   // Silent seamless loop normalization after CSS slide transition completes (ignore bubbled child transitions!)
   const handleTrackTransitionEnd = (e) => {
     if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
-    if (virtualIndex < N || virtualIndex >= 2 * N) {
-      const normalized = N + (((virtualIndex % N) + N) % N);
-      setIsAnimating(false);
-      setVirtualIndex(normalized);
-      requestAnimationFrame(() => requestAnimationFrame(() => setIsAnimating(true)));
+    const v = virtualIndexRef.current;
+    if (v < N || v >= 2 * N) {
+      rebaseToMiddle(false);
     }
   };
 
   const stepBy = useCallback(
     (delta) => {
+      const base = rebaseToMiddle(true);
+      const next = base + delta;
+      virtualIndexRef.current = next;
       setIsAnimating(true);
-      setVirtualIndex((v) => {
-        const next = v + delta;
-        if (next < 1) return next + N;
-        if (next > 3 * N - 2) return next - N;
-        return next;
-      });
+      setVirtualIndex(next);
     },
-    [N]
+    [rebaseToMiddle]
   );
 
   const jumpToReal = useCallback(
     (targetIdx) => {
+      rebaseToMiddle(true);
+      const next = N + targetIdx;
+      virtualIndexRef.current = next;
       setIsAnimating(true);
-      setVirtualIndex(N + targetIdx);
+      setVirtualIndex(next);
     },
-    [N]
+    [N, rebaseToMiddle]
   );
 
   const onPointerDown = (e) => {
     if (viewMode !== 'tiles') return;
     if (e.button !== 0 && e.pointerType === 'mouse') return;
+    rebaseToMiddle(true);
     dragState.current = {
       active: true,
       startX: e.clientX,
@@ -472,15 +515,22 @@ export default function ProjectsSection({
     };
   }, [viewMode, metrics.cardW, stepBy]);
 
-  const onWheel = (e) => {
+  // Native non-passive wheel listener so e.preventDefault() cleanly blocks browser swipe-back with zero console warnings
+  useEffect(() => {
     if (viewMode !== 'tiles') return;
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now - wheelLock.current < 480) return;
-    wheelLock.current = now;
-    stepBy(e.deltaX > 0 ? 1 : -1);
-  };
+    const el = viewportRef.current;
+    if (!el) return;
+    const handleWheel = (e) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 18) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - wheelLock.current < 440) return;
+      wheelLock.current = now;
+      stepBy(e.deltaX > 0 ? 1 : -1);
+    };
+    el.addEventListener('wheel', handleWheel, { passive: false });
+    return () => el.removeEventListener('wheel', handleWheel);
+  }, [viewMode, stepBy]);
 
   const handleCardClick = (e, project) => {
     if (dragState.current.moved) {
@@ -657,12 +707,12 @@ export default function ProjectsSection({
           <div
             ref={viewportRef}
             onPointerDown={onPointerDown}
-            onWheel={onWheel}
             className={`relative w-full pt-9 pb-12 select-none touch-pan-y ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
           >
             <div
+              ref={trackRef}
               onTransitionEnd={handleTrackTransitionEnd}
               className="flex items-stretch will-change-transform"
               style={{

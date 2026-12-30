@@ -860,6 +860,12 @@ html.is-damping-scroll iframe {
   pointer-events: none !important;
 }
 
+/* Synchronous silent loop rebase: freeze all track & child transitions for 1 layout flush */
+.shelf-track-rebasing,
+.shelf-track-rebasing * {
+  transition: none !important;
+}
+
 /* Editorial 2 (125% Pyramid) + 3 (100%) Bento Grid View (matches preview.html 1:1) */
 .projects-pyramid-grid {
   display: grid;
