@@ -114,7 +114,7 @@ export default function SkillsSection() {
         </div>
 
         {/* Sliding-Thumb Tablist (true semicircular 999px capsule caps + domain-matched gradient morph) */}
-        <div className="skills-filter-scroll max-w-full overflow-x-auto">
+        <div className="skills-filter-scroll max-w-full">
           <div
             ref={trackRef}
             role="tablist"

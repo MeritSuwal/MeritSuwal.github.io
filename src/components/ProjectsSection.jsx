@@ -375,23 +375,29 @@ export default function ProjectsSection({
     };
   }, [viewMode, onMorphStateChange]);
 
-  // Silent seamless loop normalization after CSS slide transition completes
-  const handleTrackTransitionEnd = () => {
-    if (virtualIndex < N) {
+  // Silent seamless loop normalization after CSS slide transition completes (ignore bubbled child transitions!)
+  const handleTrackTransitionEnd = (e) => {
+    if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
+    if (virtualIndex < N || virtualIndex >= 2 * N) {
+      const normalized = N + (((virtualIndex % N) + N) % N);
       setIsAnimating(false);
-      setVirtualIndex((v) => v + N);
-      requestAnimationFrame(() => requestAnimationFrame(() => setIsAnimating(true)));
-    } else if (virtualIndex >= 2 * N) {
-      setIsAnimating(false);
-      setVirtualIndex((v) => v - N);
+      setVirtualIndex(normalized);
       requestAnimationFrame(() => requestAnimationFrame(() => setIsAnimating(true)));
     }
   };
 
-  const stepBy = useCallback((delta) => {
-    setIsAnimating(true);
-    setVirtualIndex((v) => v + delta);
-  }, []);
+  const stepBy = useCallback(
+    (delta) => {
+      setIsAnimating(true);
+      setVirtualIndex((v) => {
+        const next = v + delta;
+        if (next < 1) return next + N;
+        if (next > 3 * N - 2) return next - N;
+        return next;
+      });
+    },
+    [N]
+  );
 
   const jumpToReal = useCallback(
     (targetIdx) => {

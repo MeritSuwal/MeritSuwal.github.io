@@ -1112,8 +1112,17 @@ body {
 }
 
 .skills-filter-scroll {
+  overflow: visible;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+@media (max-width: 640px) {
+  .skills-filter-scroll {
+    overflow-x: auto;
+    padding: 16px 18px;
+    margin: -16px -18px;
+  }
 }
 
 .skills-filter-scroll::-webkit-scrollbar {

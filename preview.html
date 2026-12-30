@@ -1130,7 +1130,8 @@
     @property --pill-c2 { syntax: '<color>'; inherits: false; initial-value: rgba(32, 33, 43, 0.88); }
     .skills-section { padding: 88px 0; border-top: 1px solid var(--hair); }
     .skills-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
-    .skills-filter-scroll { max-width: 100%; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .skills-filter-scroll { max-width: 100%; overflow: visible; scrollbar-width: none; -ms-overflow-style: none; }
+    @media (max-width: 640px) { .skills-filter-scroll { overflow-x: auto; padding: 16px 18px; margin: -16px -18px; } }
     .skills-filter-scroll::-webkit-scrollbar { display: none; }
     .skills-tablist {
       box-sizing: border-box;
@@ -3594,21 +3595,22 @@
     btnGrid.addEventListener('click', () => switchProjectView('grid'));
 
     shelfTrack.addEventListener('transitionend', (e) => {
-      if (e.target !== shelfTrack) return;
-      if (virtualIdx < N) {
-        virtualIdx += N;
-        updateTrack(false);
-        void shelfTrack.offsetWidth;
-        shelfTrack.classList.remove('no-anim');
-      } else if (virtualIdx >= 2 * N) {
-        virtualIdx -= N;
+      if (e.target !== shelfTrack || e.propertyName !== 'transform') return;
+      if (virtualIdx < N || virtualIdx >= 2 * N) {
+        virtualIdx = N + (((virtualIdx % N) + N) % N);
         updateTrack(false);
         void shelfTrack.offsetWidth;
         shelfTrack.classList.remove('no-anim');
       }
     });
 
-    function stepShelf(delta) { if (viewMode !== 'tiles') return; virtualIdx += delta; updateTrack(true); }
+    function stepShelf(delta) {
+      if (viewMode !== 'tiles') return;
+      virtualIdx += delta;
+      if (virtualIdx < 1) { virtualIdx += N; updateTrack(false); void shelfTrack.offsetWidth; }
+      else if (virtualIdx > 3 * N - 2) { virtualIdx -= N; updateTrack(false); void shelfTrack.offsetWidth; }
+      updateTrack(true);
+    }
     document.getElementById('shelf-prev').addEventListener('click', () => stepShelf(-1));
     document.getElementById('shelf-next').addEventListener('click', () => stepShelf(1));
 
