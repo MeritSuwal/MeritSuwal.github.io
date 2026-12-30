@@ -1063,7 +1063,7 @@
       box-sizing: border-box;
       position: fixed; left: 50%; bottom: 18px; z-index: 97;
       display: flex; align-items: center; gap: 14px;
-      width: max-content; max-width: min(92vw, 960px); padding: 9px 14px 9px 18px;
+      width: max-content; max-width: min(92vw, 960px); padding: 10px 20px;
       border-radius: 999px; border: 1px solid rgba(158, 178, 190, 0.20);
       background: rgba(20, 21, 29, 0.88);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -1080,19 +1080,57 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     @media (max-width: 640px) {
-      .cs-lb-hud { gap: 10px; max-width: calc(100vw - 24px); padding: 7px 10px 7px 14px; }
+      .cs-lb-hud { gap: 10px; max-width: calc(100vw - 24px); padding: 8px 16px; }
       .cs-lb-tag { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .cs-lb-desc { display: none; }
     }
-    .cs-lb-navs { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
     .cs-lb-nav {
-      width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center;
-      border: 1px solid rgba(158, 178, 190, 0.22); background: rgba(32, 33, 43, 0.78);
-      color: rgba(244, 237, 226, 0.88); font-size: 15px; line-height: 1;
-      transition: border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+      position: fixed; top: 50%; z-index: 97;
+      width: 48px; height: 48px; border-radius: 999px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(254, 215, 165, 0.52);
+      background: linear-gradient(145deg, rgba(158, 103, 82, 0.92) 0%, rgba(116, 70, 54, 0.94) 100%);
+      color: #FFF6EB;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 12px 32px rgba(158, 103, 82, 0.40),
+        0 6px 18px rgba(4, 5, 10, 0.64),
+        inset 0 1px 0 rgba(254, 215, 165, 0.36);
+      opacity: var(--lb-reveal, 0);
+      transform: translate3d(var(--lb-shift-x, 0px), -50%, 0) scale(var(--lb-scale, 0.88));
+      will-change: transform, opacity;
+      transition: background 220ms ease, border-color 220ms ease, color 200ms ease, box-shadow 240ms ease, opacity 200ms ease;
     }
-    .cs-lb-nav:hover:not(:disabled) { border-color: rgba(254, 215, 165, 0.68); color: var(--champagne); }
-    .cs-lb-nav:disabled { opacity: 0.3; cursor: default; }
+    .cs-lb-nav--prev { left: clamp(14px, 2.8vw, 48px); }
+    .cs-lb-nav--next { right: clamp(14px, 2.8vw, 48px); }
+    .cs-lb-nav svg { width: 20px; height: 20px; display: block; transition: transform 220ms var(--ease-expo); }
+    .cs-lb-nav:hover:not(:disabled) {
+      background: var(--champagne);
+      border-color: rgba(254, 215, 165, 0.92);
+      color: var(--obsidian);
+      box-shadow:
+        0 14px 38px rgba(158, 103, 82, 0.56),
+        0 4px 16px rgba(254, 215, 165, 0.28),
+        0 0 0 1px rgba(254, 215, 165, 0.72);
+    }
+    .cs-lb-nav--prev:hover:not(:disabled) svg { transform: translateX(-2px); }
+    .cs-lb-nav--next:hover:not(:disabled) svg { transform: translateX(2px); }
+    .cs-lb-nav:focus { outline: none; }
+    .cs-lb-nav:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+    .cs-lb-nav:disabled {
+      background: rgba(83, 65, 69, 0.42);
+      border-color: rgba(158, 178, 190, 0.16);
+      color: rgba(244, 237, 226, 0.5);
+      box-shadow: none;
+      opacity: calc(var(--lb-reveal, 0) * 0.28);
+      cursor: default;
+    }
+    @media (max-width: 640px) {
+      .cs-lb-nav { width: 40px; height: 40px; }
+      .cs-lb-nav svg { width: 18px; height: 18px; }
+      .cs-lb-nav--prev { left: 10px; }
+      .cs-lb-nav--next { right: 10px; }
+    }
     .cs-slide-cap { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 0 4px; }
     .cs-slide-tag { flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em; color: var(--slate-mist); text-transform: uppercase; }
     .cs-slide-desc { min-width: 0; max-width: 100%; font-size: 12.5px; line-height: 1.4; color: var(--mute); }
@@ -2028,14 +2066,16 @@
   <div id="cs-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged project slide">
     <div class="cs-lb-backdrop" id="cs-lb-backdrop"></div>
     <button type="button" class="cs-lb-close" id="cs-lb-close" aria-label="Close enlarged view">×</button>
+    <button type="button" class="cs-lb-nav cs-lb-nav--prev" id="cs-lb-prev" aria-label="Previous enlarged slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="cs-lb-nav cs-lb-nav--next" id="cs-lb-next" aria-label="Next enlarged slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
     <div class="cs-lb-stage" id="cs-lb-stage"></div>
     <div class="cs-lb-hud" id="cs-lb-hud">
       <span class="cs-lb-tag" id="cs-lb-tag"></span>
       <span class="cs-lb-desc" id="cs-lb-desc"></span>
-      <div class="cs-lb-navs" id="cs-lb-navs">
-        <button type="button" class="cs-lb-nav" id="cs-lb-prev" aria-label="Previous enlarged slide">‹</button>
-        <button type="button" class="cs-lb-nav" id="cs-lb-next" aria-label="Next enlarged slide">›</button>
-      </div>
     </div>
   </div>
 
@@ -4061,7 +4101,6 @@
     const csLbHud = document.getElementById('cs-lb-hud');
     const csLbTag = document.getElementById('cs-lb-tag');
     const csLbDesc = document.getElementById('cs-lb-desc');
-    const csLbNavs = document.getElementById('cs-lb-navs');
     const csLbPrev = document.getElementById('cs-lb-prev');
     const csLbNext = document.getElementById('cs-lb-next');
 
@@ -4093,7 +4132,7 @@
 
     function computeLbTargetRect() {
       const vw = window.innerWidth, vh = window.innerHeight;
-      const padX = vw < 640 ? 10 : 28;
+      const padX = vw < 640 ? 10 : (vw >= 900 ? 78 : 28);
       const padTop = vw < 640 ? 48 : 26;
       const padBottom = vw < 640 ? 74 : 80;
       const availW = Math.max(240, Math.min(1560, vw - padX * 2));
@@ -4115,7 +4154,9 @@
       const tot = String(p.gallery.length).padStart(2, '0');
       csLbTag.textContent = `${num} / ${tot} · ${g.tag}`;
       csLbDesc.textContent = g.caption;
-      csLbNavs.style.display = p.gallery.length > 1 ? 'flex' : 'none';
+      const showNavs = p.gallery.length > 1;
+      csLbPrev.style.display = showNavs ? 'grid' : 'none';
+      csLbNext.style.display = showNavs ? 'grid' : 'none';
       csLbPrev.disabled = lbState.idx === 0;
       csLbNext.disabled = lbState.idx >= p.gallery.length - 1;
       if (lbState.hiddenFrame) lbState.hiddenFrame.style.opacity = '';
@@ -4140,6 +4181,14 @@
       csLbHud.style.transform = `translate3d(-50%, ${((1 - hudP) * 12).toFixed(2)}px, 0)`;
       csLbClose.style.opacity = hudP.toFixed(4);
       csLbClose.style.transform = `scale(${(0.86 + 0.14 * hudP).toFixed(4)})`;
+      const navShift = ((1 - hudP) * 14).toFixed(2);
+      const navScale = (0.86 + 0.14 * hudP).toFixed(4);
+      csLbPrev.style.setProperty('--lb-reveal', hudP.toFixed(4));
+      csLbPrev.style.setProperty('--lb-shift-x', `-${navShift}px`);
+      csLbPrev.style.setProperty('--lb-scale', navScale);
+      csLbNext.style.setProperty('--lb-reveal', hudP.toFixed(4));
+      csLbNext.style.setProperty('--lb-shift-x', `${navShift}px`);
+      csLbNext.style.setProperty('--lb-scale', navScale);
     }
 
     function openCaseLightbox(project, idx, slideFrames, syncGallery) {
