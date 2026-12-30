@@ -274,13 +274,13 @@ export function drawGenieFrame(canvas, snapshot, origin, target, t, strips = 96,
       ctx.globalCompositeOperation = 'source-over';
     }
   } else {
-    // UPWARD / DOWNWARD GENIE (96 horizontal strips): emerges from a single point at top-center (or bottom-center) of the pill
-    const rows = Math.max(strips, 96);
+    // UPWARD / DOWNWARD GENIE (128 horizontal strips): sleek slender silk-flute rising straight from pill top-center
+    const rows = Math.max(strips, 128);
     const anchorX = origin.left + origin.width / 2;
     const anchorY = fromBelow ? origin.top - 4 : origin.bottom + 4;
     const pt = { left: anchorX - 1.5, right: anchorX + 1.5, top: anchorY - 1, bottom: anchorY + 1 };
 
-    const fastCurve = easeOutCubic(clamp(t * 1.48, 0, 1));
+    const fastCurve = easeOutCubic(clamp(t * 1.28, 0, 1));
     const slowCurve = easeInOutQuad(clamp((t - 0.24) / 0.76, 0, 1));
 
     const topY = fromBelow
@@ -290,8 +290,8 @@ export function drawGenieFrame(canvas, snapshot, origin, target, t, strips = 96,
       ? lerp(pt.bottom, target.bottom, slowCurve)
       : lerp(pt.bottom, target.bottom, fastCurve);
 
-    const hDelay = 0.16;
-    const stagger = 0.52;
+    const hDelay = 0.14;
+    const stagger = 0.26;
     const hSpan = Math.max(0.05, 1 - hDelay - stagger);
     const sliceSrcH = srcH / rows;
 
@@ -302,7 +302,7 @@ export function drawGenieFrame(canvas, snapshot, origin, target, t, strips = 96,
 
       const vPinch = fromBelow ? vMid : 1 - vMid;
       const rowT = clamp((t - hDelay - vPinch * stagger) / hSpan, 0, 1);
-      const e = Math.pow(smoothstep(rowT), 1.32);
+      const e = Math.pow(smoothstep(rowT), 3.2);
 
       const leftEdge = lerp(pt.left, target.left, e);
       const rightEdge = lerp(pt.right, target.right, e);

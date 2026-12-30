@@ -152,20 +152,21 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    if (forceTopCenter && origin.top >= 460) {
+    if (forceTopCenter && origin.top >= 320) {
       const dialogW = Math.min(540, vw - 32);
       const originCenterX = origin.left + origin.width / 2;
       const centeredLeft = Math.max(
         16,
         Math.min(vw - dialogW - 16, Math.round(originCenterX - dialogW / 2))
       );
-      const liftGap = origin.top >= 640 ? 38 : 28;
+      const liftGap = origin.top >= 640 ? 34 : 24;
+      const availAbove = Math.max(280, Math.round(origin.top - liftGap - 16));
       dialogEl.style.position = 'fixed';
       dialogEl.style.width = `${dialogW}px`;
       dialogEl.style.left = `${centeredLeft}px`;
       dialogEl.style.top = 'auto';
       dialogEl.style.bottom = `${Math.round(vh - origin.top + liftGap)}px`;
-      dialogEl.style.maxHeight = `${Math.min(720, Math.round(origin.top - liftGap - 14))}px`;
+      dialogEl.style.maxHeight = `${Math.min(720, availAbove)}px`;
     } else {
       dialogEl.style.position = '';
       dialogEl.style.width = '';

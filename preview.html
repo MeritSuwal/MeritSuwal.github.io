@@ -4611,23 +4611,23 @@
           ctx.globalCompositeOperation = 'source-over';
         }
       } else {
-        // Upward / Downward Genie: emerges from a single point at top-center (or bottom-center) of the pill
-        const rows = Math.max(strips, 96);
+        // Upward / Downward Genie (128 strips): sleek slender silk-flute rising straight from pill top-center
+        const rows = Math.max(strips, 128);
         const anchorX = origin.left + origin.width / 2;
         const anchorY = fromBelow ? origin.top - 4 : origin.bottom + 4;
         const pt = { left: anchorX - 1.5, right: anchorX + 1.5, top: anchorY - 1, bottom: anchorY + 1 };
-        const fastC = gEaseOutCubic(gClamp(t * 1.48, 0, 1));
+        const fastC = gEaseOutCubic(gClamp(t * 1.28, 0, 1));
         const slowC = gEaseInOutQuad(gClamp((t - 0.24) / 0.76, 0, 1));
         const topY = fromBelow ? gLerp(pt.top, target.top, fastC) : gLerp(pt.top, target.top, slowC);
         const bottomY = fromBelow ? gLerp(pt.bottom, target.bottom, slowC) : gLerp(pt.bottom, target.bottom, fastC);
 
-        const hDelay = 0.16, stagger = 0.52, hSpan = Math.max(0.05, 1 - hDelay - stagger);
+        const hDelay = 0.14, stagger = 0.26, hSpan = Math.max(0.05, 1 - hDelay - stagger);
         const sliceSrcH = srcH / rows;
         for (let i = 0; i < rows; i++) {
           const v0 = i / rows, v1 = (i + 1) / rows, vMid = (v0 + v1) * 0.5;
           const vPinch = fromBelow ? vMid : 1 - vMid;
           const rowT = gClamp((t - hDelay - vPinch * stagger) / hSpan, 0, 1);
-          const e = Math.pow(gSmooth(rowT), 1.32);
+          const e = Math.pow(gSmooth(rowT), 3.2);
           const leftEdge = gLerp(pt.left, target.left, e);
           const rightEdge = gLerp(pt.right, target.right, e);
           const y0 = gLerp(topY, bottomY, v0), y1 = gLerp(topY, bottomY, v1);
@@ -4680,20 +4680,21 @@
       genieState.forceVertical = forceTopCenter;
 
       const vw = window.innerWidth, vh = window.innerHeight;
-      if (forceTopCenter && genieState.origin.top >= 460) {
+      if (forceTopCenter && genieState.origin.top >= 320) {
         const dialogW = Math.min(540, vw - 32);
         const originCenterX = genieState.origin.left + genieState.origin.width / 2;
         const centeredLeft = Math.max(
           16,
           Math.min(vw - dialogW - 16, Math.round(originCenterX - dialogW / 2))
         );
-        const liftGap = genieState.origin.top >= 640 ? 38 : 28;
+        const liftGap = genieState.origin.top >= 640 ? 34 : 24;
+        const availAbove = Math.max(280, Math.round(genieState.origin.top - liftGap - 16));
         genieDialog.style.position = 'fixed';
         genieDialog.style.width = `${dialogW}px`;
         genieDialog.style.left = `${centeredLeft}px`;
         genieDialog.style.top = 'auto';
         genieDialog.style.bottom = `${Math.round(vh - genieState.origin.top + liftGap)}px`;
-        genieDialog.style.maxHeight = `${Math.min(720, Math.round(genieState.origin.top - liftGap - 14))}px`;
+        genieDialog.style.maxHeight = `${Math.min(720, availAbove)}px`;
       } else {
         genieDialog.style.position = '';
         genieDialog.style.width = '';
