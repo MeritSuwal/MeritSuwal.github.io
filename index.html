@@ -1643,6 +1643,7 @@
         </h2>
 
         <form id="genie-form" class="genie-form">
+          <input type="checkbox" id="gf-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
           <label class="genie-field genie-stagger" style="transition-delay:30ms">
             <span class="genie-num">01</span>
             <span class="genie-field-inner">
@@ -4970,16 +4971,67 @@
       if (genieError) genieError.style.display = 'none';
       if (genieSubmitBtn) { genieSubmitBtn.disabled = true; genieSubmitBtn.textContent = 'Sending...'; }
 
+      const botcheck = Boolean(document.getElementById('gf-botcheck')?.checked);
+      const inquirySubject = `Portfolio Inquiry from ${name}${org ? ` (${org})` : ''}`;
+
+      async function postJsonWithTimeout(url, payload, timeoutMs = 10000) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => null);
+          return { ok: res.ok, data };
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
       try {
-        const res = await fetch('https://formsubmit.co/ajax/meritssuwal@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name, email, organization: org || 'N/A', services: services || 'N/A', message: msg,
-            _subject: `Portfolio Inquiry from ${name}`, _template: 'table'
-          })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        let delivered = false;
+
+        // 1. Primary: Web3Forms (fast ~300ms delivery, 250/mo free tier)
+        try {
+          const primary = await postJsonWithTimeout('https://api.web3forms.com/submit', {
+            access_key: 'da7c8e9d-d782-41ab-ad16-2fe1937db087',
+            subject: inquirySubject,
+            from_name: 'meritsuwal.com.np Portfolio',
+            replyto: email,
+            name,
+            email,
+            organization: org || 'N/A',
+            services: services || 'N/A',
+            message: msg,
+            botcheck
+          }, 10000);
+          if (primary.ok && primary.data && primary.data.success === true) {
+            delivered = true;
+          }
+        } catch {
+          // Fall through to backup provider
+        }
+
+        // 2. Automatic Backup: FormSubmit (if Web3Forms hits quota/rate limit or errors)
+        if (!delivered && !botcheck) {
+          const backup = await postJsonWithTimeout('https://formsubmit.co/ajax/meritssuwal@gmail.com', {
+            name,
+            email,
+            organization: org || 'N/A',
+            services: services || 'N/A',
+            message: msg,
+            _subject: inquirySubject,
+            _replyto: email,
+            _template: 'table'
+          }, 12000);
+          const fsOk = backup.ok && backup.data && (backup.data.success === true || backup.data.success === 'true');
+          if (fsOk) delivered = true;
+        }
+
+        if (!delivered) throw new Error('All form providers unavailable');
         genieWasSubmitted = true;
         genieForm.style.display = 'none';
         genieSuccess.style.display = 'block';

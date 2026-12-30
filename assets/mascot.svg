@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="92" viewBox="0 0 22 18" fill="none" role="img" aria-label="Merit Suwal animated pixel robot mascot">
+  <style>
+    .bot-body {
+      animation: botFloat 2.8s ease-in-out infinite;
+    }
+    .bot-shadow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: botShadow 2.8s ease-in-out infinite;
+    }
+    .bot-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: botBlink 4.6s ease-in-out infinite;
+    }
+    .bot-spark {
+      animation: botSpark 2.8s ease-in-out infinite;
+    }
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.25px); }
+    }
+    @keyframes botShadow {
+      0%, 100% { transform: scaleX(1); opacity: 0.42; }
+      50% { transform: scaleX(0.84); opacity: 0.24; }
+    }
+    @keyframes botBlink {
+      0%, 44%, 48%, 52%, 100% { transform: scaleY(1); }
+      46%, 50% { transform: scaleY(0.14); }
+    }
+    @keyframes botSpark {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+  </style>
+
+  <!-- Soft ambient dusk shadow underneath -->
+  <ellipse class="bot-shadow" cx="11" cy="16.4" rx="5.2" ry="0.9" fill="#9E6752" />
+
+  <!-- Floating pixel robot (exact navbar mascot palette) -->
+  <g class="bot-body" shape-rendering="crispEdges">
+    <!-- Tiny floating champagne sparkles -->
+    <rect class="bot-spark" x="1" y="2" width="1" height="1" fill="#FED7A5" />
+    <rect class="bot-spark" x="20" y="3" width="1" height="1" fill="#FED7A5" />
+
+    <!-- Crown / Cap -->
+    <rect x="5" y="2" width="12" height="2" fill="#FED7A5" />
+    <rect x="6" y="3" width="1" height="1" fill="#9E6752" />
+    <rect x="8" y="3" width="1" height="1" fill="#9E6752" />
+    <rect x="10" y="3" width="1" height="1" fill="#9E6752" />
+
+    <!-- Terracotta Body -->
+    <rect x="5" y="4" width="12" height="8" fill="#9E6752" />
+
+    <!-- Muted Sage Ears -->
+    <rect x="3" y="7" width="2" height="2" fill="#73766A" />
+    <rect x="17" y="7" width="2" height="2" fill="#73766A" />
+
+    <!-- Feet -->
+    <rect x="7" y="12" width="2" height="2" fill="#9E6752" />
+    <rect x="13" y="12" width="2" height="2" fill="#9E6752" />
+
+    <!-- Obsidian Visor -->
+    <rect x="6" y="5" width="10" height="5" fill="#20212B" />
+
+    <!-- Subtle warm blush cheeks -->
+    <rect x="7" y="9" width="1" height="1" fill="#9E6752" opacity="0.7" />
+    <rect x="14" y="9" width="1" height="1" fill="#9E6752" opacity="0.7" />
+
+    <!-- Blinking Champagne Eyes -->
+    <rect class="bot-eye" x="8" y="7" width="2" height="2" fill="#FED7A5" />
+    <rect class="bot-eye" x="12" y="7" width="2" height="2" fill="#FED7A5" />
+  </g>
+</svg>
