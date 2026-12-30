@@ -230,7 +230,22 @@
     .genie-label { display: block; font-size: 14px; font-weight: 500; color: var(--ink); transition: color 220ms ease; }
     .genie-input {
       margin-top: 4px; width: 100%; background: transparent; border: none; outline: none;
-      font: inherit; font-size: 14.5px; color: var(--ink); resize: none;
+      font: inherit; font-size: 14.5px; color: var(--ink); caret-color: var(--champagne);
+      color-scheme: dark; resize: none;
+    }
+    .genie-input:-webkit-autofill,
+    .genie-input:-webkit-autofill:hover,
+    .genie-input:-webkit-autofill:focus,
+    .genie-input:-webkit-autofill:active {
+      -webkit-text-fill-color: var(--ink) !important;
+      caret-color: var(--champagne);
+      background-color: transparent !important;
+      transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s !important;
+    }
+    .genie-input:autofill {
+      background-color: transparent !important;
+      color: var(--ink) !important;
+      filter: none;
     }
     .genie-input:focus-visible { outline: none; }
     .genie-input::placeholder { color: rgba(244, 237, 226, 0.35); }
