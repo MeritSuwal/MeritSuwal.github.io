@@ -82,6 +82,11 @@ export default function ProjectCaseStudy({
   const sharePulseTimerRef = useRef(0);
   const selfCopyingRef = useRef(false);
 
+  const currentIdx = PROJECTS.findIndex((p) => p.id === project.id);
+  const prevProject = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
+  const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  const slides = project.galleryLabels || [];
+
   const resetShareState = useCallback(() => {
     clearTimeout(shareToastTimerRef.current);
     clearTimeout(sharePulseTimerRef.current);
@@ -296,11 +301,6 @@ export default function ProjectCaseStudy({
     window.addEventListener('resize', updateStride);
     return () => window.removeEventListener('resize', updateStride);
   }, []);
-
-  const currentIdx = PROJECTS.findIndex((p) => p.id === project.id);
-  const prevProject = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
-  const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
-  const slides = project.galleryLabels || [];
 
   const scrollGalleryBy = useCallback(
     (delta) => {
