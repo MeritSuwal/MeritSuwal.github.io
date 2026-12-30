@@ -338,9 +338,10 @@ html.is-damping-scroll iframe {
     background: rgba(83, 65, 69, 0.56);
     box-shadow: 0 8px 22px rgba(83, 65, 69, 0.3);
   }
+}
 
-  /* About Section — Unified #20212B Base with Subtle 6-Color Dusk Ambient Tints */
-  .edu-card {
+/* About Section — Unified #20212B Base with Subtle 6-Color Dusk Ambient Tints */
+.edu-card {
     position: relative;
     overflow: hidden;
     border-radius: 16px;
@@ -502,7 +503,7 @@ html.is-damping-scroll iframe {
   .proof-card {
     position: relative;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 14px;
     border: 1px solid rgba(115, 118, 106, 0.28);
     background-color: rgba(32, 33, 43, 0.84);
     transition: border-color 240ms ease, box-shadow 260ms ease;
@@ -540,7 +541,6 @@ html.is-damping-scroll iframe {
     border-color: rgba(254, 215, 165, 0.42);
     box-shadow: 0 10px 26px rgba(83, 65, 69, 0.28);
   }
-}
 
 @keyframes csSharePulse {
   0% { transform: scale(1); }

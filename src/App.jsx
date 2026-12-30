@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, Copy, FileText, Mail } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { GitHubBrandIcon, LinkedInBrandIcon } from './components/BrandIcons';
 import Loader from './components/Loader';
 import Navbar from './components/Navbar';
@@ -465,7 +465,7 @@ export default function App() {
           />
           <div
             aria-hidden="true"
-            className="fixed z-[120] overflow-hidden rounded-[16px] border border-[#9EB2BE]/22 bg-[#181a24] shadow-[0_28px_80px_rgba(6,7,12,0.68)] pointer-events-none will-change-[transform,opacity]"
+            className="fixed z-[120] overflow-hidden rounded-[16px] border border-[#9EB2BE]/[0.22] bg-[#181a24] shadow-[0_28px_80px_rgba(6,7,12,0.68)] pointer-events-none will-change-[transform,opacity]"
             style={{
               left: `${morph.dest.left}px`,
               top: `${morph.dest.top}px`,
@@ -523,8 +523,8 @@ export default function App() {
         ) : (
           <main>
             {/* Hero Section — open background stays 100% crisp & unfrosted */}
-            <section className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden px-6 sm:px-10 pt-36 pb-14 mx-auto max-w-[1380px]">
-              <div className="relative z-10 max-w-5xl pt-8 sm:pt-14">
+            <section className="relative flex min-h-[92vh] flex-col justify-between overflow-hidden px-6 sm:px-10 pt-[150px] pb-12 mx-auto max-w-[1360px]">
+              <div className="relative z-10 max-w-5xl">
                 <div className="overflow-hidden">
                   <motion.p
                     initial={{ y: '110%' }}
@@ -536,7 +536,7 @@ export default function App() {
                   </motion.p>
                 </div>
 
-                <h1 className="mt-6 text-[clamp(2.5rem,7vw,5.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#F4EDE2]">
+                <h1 className="mt-6 text-[clamp(2.4rem,6.8vw,5.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-[#F4EDE2]">
                   {[
                     'Building intelligent',
                     'systems in Vision,',
@@ -611,7 +611,7 @@ export default function App() {
               </div>
 
               {/* Bottom Hero Meta Strip */}
-              <div className="hero-meta relative z-10 mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#9EB2BE]/14 pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F4EDE2]/50">
+              <div className="hero-meta relative z-10 mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#9EB2BE]/[0.14] pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#F4EDE2]/50">
                 <span>Computer Vision · NLP · Deep Learning</span>
                 <span className="normal-case tracking-[0.14em]">{PROFILE.domain}</span>
               </div>
@@ -631,7 +631,7 @@ export default function App() {
             {/* About & Core AI/ML + .NET 8 Engineering Capabilities */}
             <section
               id="about"
-              className="mx-auto max-w-[1380px] border-t border-[#9EB2BE]/14 px-6 sm:px-10 py-24 sm:py-32"
+              className="mx-auto max-w-[1360px] border-t border-[#9EB2BE]/[0.14] px-6 sm:px-10 py-24"
             >
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div className="lg:col-span-5 flex flex-col">
@@ -643,7 +643,7 @@ export default function App() {
                     className="mt-3 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4EDE2]"
                     blurPx={10}
                   />
-                  <p className="mt-6 text-[15.5px] leading-[1.8] text-[#F4EDE2]/72">
+                  <p className="mt-6 text-[15.5px] leading-[1.8] text-[#F4EDE2]/[0.72]">
                     {PROFILE.bio}
                   </p>
 
@@ -656,7 +656,7 @@ export default function App() {
                       {PROFILE.education.map((edu, i) => (
                         <div
                           key={edu.degree}
-                          className={i > 0 ? 'border-t border-[#9EB2BE]/12 pt-3.5' : ''}
+                          className={i > 0 ? 'border-t border-[#9EB2BE]/[0.12] pt-3.5' : ''}
                         >
                           <div className="flex flex-wrap items-baseline justify-between gap-2">
                             <p className="edu-degree text-sm font-semibold text-[#F4EDE2]">{edu.degree}</p>
@@ -664,9 +664,9 @@ export default function App() {
                               {edu.score}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-[#F4EDE2]/68">
+                          <p className="mt-1 text-xs text-[#F4EDE2]/[0.68]">
                             {edu.institution} ·{' '}
-                            <span className="font-mono text-[#F4EDE2]/56">{edu.period}</span>
+                            <span className="font-mono text-[#F4EDE2]/[0.56]">{edu.period}</span>
                           </p>
                         </div>
                       ))}
@@ -678,16 +678,21 @@ export default function App() {
                 <div className="lg:col-span-7 flex flex-col gap-5">
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {PROFILE.focusAreas.map((area, idx) => {
-                      const variant = ['slate', 'umber', 'sage', 'copper'][idx] || 'slate';
+                      const variantClass = [
+                        'focus-card--slate',
+                        'focus-card--umber',
+                        'focus-card--sage',
+                        'focus-card--copper',
+                      ][idx] || 'focus-card--slate';
                       return (
                         <div
                           key={area.title}
-                          className={`focus-card focus-card--${variant} p-6`}
+                          className={`focus-card ${variantClass} p-6`}
                         >
                           <h3 className="font-mono text-xs uppercase tracking-[0.15em] text-[#F4EDE2]/[0.92]">
                             {area.title}
                           </h3>
-                          <ul className="mt-4 space-y-2.5 text-[13.5px] leading-relaxed text-[#F4EDE2]/88">
+                          <ul className="mt-4 space-y-2.5 text-[13.5px] leading-relaxed text-[#F4EDE2]/[0.88]">
                             {area.items.map((item) => (
                               <li key={item} className="flex items-start gap-2.5">
                                 <span className="focus-dot mt-2 h-1.5 w-1.5 shrink-0 rounded-full" />
@@ -705,12 +710,12 @@ export default function App() {
                     {PROFILE.highlights.map((item, idx) => (
                       <div
                         key={item.label}
-                        className={`proof-card proof-card--${idx === 0 ? 'slate' : 'copper'} px-4 py-3.5`}
+                        className={`proof-card ${idx === 0 ? 'proof-card--slate' : 'proof-card--copper'} px-4 py-3.5`}
                       >
                         <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#F4EDE2]">
                           {item.label}
                         </p>
-                        <p className="mt-1 text-xs leading-snug text-[#F4EDE2]/74">
+                        <p className="mt-1 text-xs leading-snug text-[#F4EDE2]/[0.74]">
                           {item.value}
                         </p>
                       </div>
@@ -723,9 +728,9 @@ export default function App() {
             {/* Contact Footer — clean uninterrupted silk canvas behind it */}
             <footer
               id="contact"
-              className="relative overflow-hidden border-t border-[#9EB2BE]/14"
+              className="relative overflow-hidden border-t border-[#9EB2BE]/[0.14]"
             >
-              <div className="relative z-10 mx-auto max-w-[1380px] px-6 sm:px-10 py-24">
+              <div className="relative z-10 mx-auto max-w-[1360px] px-6 sm:px-10 pt-[88px] pb-12">
               <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
                 <div className="max-w-2xl">
                   <p className="section-kicker font-mono text-xs uppercase tracking-[0.2em] text-[#9EB2BE]">
@@ -737,12 +742,11 @@ export default function App() {
                     className="mt-3 font-serif text-4xl sm:text-6xl text-[#F4EDE2]"
                     blurPx={14}
                   />
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="inline-flex items-center gap-2 font-mono text-sm sm:text-base text-[#F4EDE2]/85 hover:text-[#FED7A5] transition-colors"
+                      className="font-mono text-[15px] text-[#F4EDE2]/85 hover:text-[#FED7A5] transition-colors"
                     >
-                      <Mail className="h-4 w-4 text-[#9E6752]" />
                       {PROFILE.email}
                     </a>
                     <button
@@ -751,7 +755,6 @@ export default function App() {
                       aria-label="Copy email address"
                       className={`copy-chip ${copiedFooterEmail ? 'is-copied' : ''}`}
                     >
-                      {copiedFooterEmail ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                       <span>{copiedFooterEmail ? 'Copied ✓' : 'Copy'}</span>
                     </button>
                   </div>
@@ -797,7 +800,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 items-center gap-y-3 gap-x-2 sm:gap-x-4 border-t border-[#9EB2BE]/12 pt-6 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#F4EDE2]/[0.56]">
+              <div className="mt-14 grid grid-cols-2 sm:grid-cols-3 items-center gap-y-3 gap-x-2 sm:gap-x-4 border-t border-[#9EB2BE]/[0.12] pt-6 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[#F4EDE2]/[0.56]">
                 <span className="footer-copy order-1 whitespace-nowrap">© 2026 {PROFILE.fullName}</span>
                 <button
                   type="button"

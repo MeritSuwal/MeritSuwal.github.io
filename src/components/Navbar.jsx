@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, Copy, FileText, RotateCcw } from 'lucide-react';
+import { FileText, RotateCcw } from 'lucide-react';
 import { GitHubBrandIcon, LinkedInBrandIcon } from './BrandIcons';
 import { PROFILE } from '../data/profile';
 
@@ -242,7 +242,7 @@ export default function Navbar({
       <header
         className={`fixed top-0 left-0 right-0 z-[70] px-4 sm:px-6 pt-3 pb-4 transition-all duration-[260ms] ease-expo ${
           isFloatingPill && !menuOpen
-            ? 'bg-gradient-to-b from-[#161720]/72 via-[#161720]/28 to-transparent'
+            ? 'bg-gradient-to-b from-[#161720]/[0.72] via-[#161720]/[0.28] to-transparent'
             : ''
         } ${
           hidden && !menuOpen
@@ -254,7 +254,7 @@ export default function Navbar({
           className={`mx-auto flex items-center justify-between transition-all duration-[420ms] ease-expo ${
             isFloatingPill && !menuOpen
               ? 'max-w-[840px] rounded-2xl bg-[#181922]/[0.92] px-5 py-2.5 backdrop-blur-xl border border-[#9EB2BE]/20 shadow-[0_14px_40px_rgba(12,13,18,0.62)]'
-              : 'max-w-[1380px] rounded-2xl bg-transparent px-2 sm:px-4 py-3 border border-transparent'
+              : 'max-w-[1360px] rounded-2xl bg-transparent px-2 sm:px-4 py-3 border border-transparent'
           }`}
         >
           {/* Left: Brand + Pixel Mascot */}
@@ -404,7 +404,6 @@ export default function Navbar({
                     aria-label="Copy email address"
                     className={`copy-chip ${copiedEmail ? 'is-copied' : ''}`}
                   >
-                    {copiedEmail ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     <span>{copiedEmail ? 'Copied ✓' : 'Copy'}</span>
                   </button>
                   <button

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Check, Copy, Loader2, X } from 'lucide-react';
+import { Check, Loader2, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { buildContactModalSnapshot, drawGenieFrame } from '../utils/genieRenderer';
 
@@ -405,7 +405,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
         ref={backdropRef}
         onClick={onClose}
         style={{ opacity: 0 }}
-        className="fixed inset-0 bg-[#0d0e14]/76 backdrop-blur-md"
+        className="fixed inset-0 bg-[#0d0e14]/[0.76] backdrop-blur-md"
       />
 
       {/* 40-Strip Non-Linear Curved Genie Warp Canvas (visible only during flight) */}
@@ -419,7 +419,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
       <div
         ref={dialogRef}
         style={{ opacity: 0, pointerEvents: interactive ? 'auto' : 'none' }}
-        className={`relative z-10 flex max-h-[min(88vh,780px)] w-full max-w-[540px] flex-col overflow-hidden rounded-[24px] border border-[#9EB2BE]/22 bg-[#181922]/98 text-[#F4EDE2] shadow-[0_36px_110px_rgba(6,7,12,0.78)] ${
+        className={`relative z-10 flex max-h-[min(88vh,780px)] w-full max-w-[540px] flex-col overflow-hidden rounded-[24px] border border-[#9EB2BE]/[0.22] bg-[#181922]/[0.98] text-[#F4EDE2] shadow-[0_36px_110px_rgba(6,7,12,0.78)] ${
           contentReady ? 'genie-ready' : ''
         }`}
       >
@@ -432,7 +432,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
           }}
         />
 
-        <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-[#9EB2BE]/12 bg-[#181922]/98 px-6 pt-4 pb-3 sm:px-8 sm:pt-4">
+        <div className="relative z-10 flex shrink-0 items-center justify-between gap-3 border-b border-[#9EB2BE]/[0.12] bg-[#181922]/[0.98] px-6 pt-4 pb-3 sm:px-8 sm:pt-4">
           <div className="flex min-w-0 flex-1 items-center gap-2.5">
             <button
               type="button"
@@ -473,7 +473,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
           </h2>
 
           {submitted ? (
-            <div className="mt-6 rounded-2xl border border-[#9EB2BE]/24 bg-[#2D4354]/36 p-6">
+            <div className="mt-6 rounded-2xl border border-[#9EB2BE]/[0.24] bg-[#2D4354]/[0.36] p-6">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FED7A5] text-[#20212B]">
                 <Check className="h-5 w-5" />
               </div>
@@ -488,7 +488,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="rounded-full border border-[#9EB2BE]/26 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F4EDE2]/85 hover:border-[#FED7A5]/60 hover:text-[#FED7A5] transition-colors"
+                  className="rounded-full border border-[#9EB2BE]/[0.26] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F4EDE2]/85 hover:border-[#FED7A5]/60 hover:text-[#FED7A5] transition-colors"
                 >
                   Send Another
                 </button>
@@ -504,7 +504,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
           ) : (
             <form onSubmit={handleSubmit} className="mt-3.5">
               <label
-                className="genie-stagger genie-row block border-t border-[#9EB2BE]/14 py-2.5 px-2 -mx-2 rounded-lg"
+                className="genie-stagger genie-row block border-t border-[#9EB2BE]/[0.14] py-2.5 px-2 -mx-2 rounded-lg"
                 style={{ transitionDelay: '30ms' }}
               >
                 <div className="flex items-start gap-5">
@@ -527,7 +527,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
               </label>
 
               <label
-                className="genie-stagger genie-row block border-t border-[#9EB2BE]/14 py-2.5 px-2 -mx-2 rounded-lg"
+                className="genie-stagger genie-row block border-t border-[#9EB2BE]/[0.14] py-2.5 px-2 -mx-2 rounded-lg"
                 style={{ transitionDelay: '70ms' }}
               >
                 <div className="flex items-start gap-5">
@@ -549,7 +549,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
               </label>
 
               <label
-                className="genie-stagger genie-row block border-t border-[#9EB2BE]/14 py-2.5 px-2 -mx-2 rounded-lg"
+                className="genie-stagger genie-row block border-t border-[#9EB2BE]/[0.14] py-2.5 px-2 -mx-2 rounded-lg"
                 style={{ transitionDelay: '110ms' }}
               >
                 <div className="flex items-start gap-5">
@@ -570,7 +570,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
               </label>
 
               <label
-                className="genie-stagger genie-row block border-t border-[#9EB2BE]/14 py-2.5 px-2 -mx-2 rounded-lg"
+                className="genie-stagger genie-row block border-t border-[#9EB2BE]/[0.14] py-2.5 px-2 -mx-2 rounded-lg"
                 style={{ transitionDelay: '150ms' }}
               >
                 <div className="flex items-start gap-5">
@@ -591,7 +591,7 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
               </label>
 
               <label
-                className="genie-stagger genie-row block border-y border-[#9EB2BE]/14 py-2.5 px-2 -mx-2 rounded-lg"
+                className="genie-stagger genie-row block border-y border-[#9EB2BE]/[0.14] py-2.5 px-2 -mx-2 rounded-lg"
                 style={{ transitionDelay: '190ms' }}
               >
                 <div className="flex items-start gap-5">
@@ -652,7 +652,6 @@ export default function ContactGenieModal({ open, triggerRef, fallbackRect, onCl
                     aria-label="Copy email address"
                     className={`copy-chip ${copiedEmail ? 'is-copied' : ''}`}
                   >
-                    {copiedEmail ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     <span>{copiedEmail ? 'Copied ✓' : 'Copy'}</span>
                   </button>
                 </div>

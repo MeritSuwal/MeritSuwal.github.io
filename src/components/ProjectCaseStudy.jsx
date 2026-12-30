@@ -524,7 +524,7 @@ export default function ProjectCaseStudy({
                   data-hero-target={isHeroTarget ? 'true' : undefined}
                   onDoubleClick={() => openLightbox(idx)}
                   style={{ opacity: lightbox.mounted && lightbox.idx === idx ? 0 : 1 }}
-                  className="cs-slide-card-zoomable relative aspect-[3/2] w-full overflow-hidden rounded-[16px] border border-[#9EB2BE]/16 bg-[#181a24] shadow-[0_22px_60px_rgba(8,9,14,0.45)] cursor-default"
+                  className="cs-slide-card-zoomable relative aspect-[3/2] w-full overflow-hidden rounded-[16px] border border-[#9EB2BE]/[0.16] bg-[#181a24] shadow-[0_22px_60px_rgba(8,9,14,0.45)] cursor-default"
                 >
                   {item.image ? (
                     <>
@@ -591,7 +591,7 @@ export default function ProjectCaseStudy({
               aria-label="Previous slide"
               disabled={galleryIdx === 0}
               onClick={() => scrollGalleryBy(-1)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#9EB2BE]/22 bg-[#2D4354]/[0.50] text-[#F4EDE2] disabled:opacity-30 hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#9EB2BE]/[0.22] bg-[#2D4354]/[0.50] text-[#F4EDE2] disabled:opacity-30 hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -600,7 +600,7 @@ export default function ProjectCaseStudy({
               aria-label="Next slide"
               disabled={galleryIdx >= slides.length - 1}
               onClick={() => scrollGalleryBy(1)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#9EB2BE]/22 bg-[#2D4354]/[0.50] text-[#F4EDE2] disabled:opacity-30 hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#9EB2BE]/[0.22] bg-[#2D4354]/[0.50] text-[#F4EDE2] disabled:opacity-30 hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -618,7 +618,7 @@ export default function ProjectCaseStudy({
         }}
       >
         {/* 3-Column Metadata Row (Year | Domain | Stage) */}
-        <div className="mb-16 grid grid-cols-1 gap-6 border-y border-[#9EB2BE]/14 py-7 sm:grid-cols-3">
+        <div className="mb-16 grid grid-cols-1 gap-6 border-y border-[#9EB2BE]/[0.14] py-7 sm:grid-cols-3">
           <div>
             <p className="cs-meta-lbl font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7ABA1]">
               Year
@@ -659,7 +659,7 @@ export default function ProjectCaseStudy({
             </div>
 
             {project.paperMeta && (
-              <div className="rounded-2xl border border-[#9EB2BE]/18 bg-[#1c1e28]/82 p-5 space-y-3">
+              <div className="rounded-2xl border border-[#9EB2BE]/[0.18] bg-[#1c1e28]/[0.82] p-5 space-y-3">
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-[#9EB2BE]">
                   {project.paperMeta.badge}
                 </p>
@@ -698,14 +698,14 @@ export default function ProjectCaseStudy({
           </div>
 
           <div className="space-y-12 lg:col-span-8">
-            <p className="text-xl sm:text-2xl leading-relaxed text-[#F4EDE2]/92 font-normal">
+            <p className="text-xl sm:text-2xl leading-relaxed text-[#F4EDE2]/[0.92] font-normal">
               {project.summary}
             </p>
 
             {project.sections.map((sec) => (
               <section
                 key={sec.heading}
-                className="space-y-3 border-t border-[#9EB2BE]/14 pt-8"
+                className="space-y-3 border-t border-[#9EB2BE]/[0.14] pt-8"
               >
                 <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#F4EDE2]">
                   {sec.heading}
@@ -719,7 +719,7 @@ export default function ProjectCaseStudy({
         </div>
 
         {/* Highlights & Impact Grid */}
-        <section className="mt-20 border-t border-[#9EB2BE]/14 pt-12">
+        <section className="mt-20 border-t border-[#9EB2BE]/[0.14] pt-12">
           <p className="section-kicker font-mono text-xs uppercase tracking-[0.2em] text-[#9EB2BE]">
             Highlights &amp; Impact
           </p>
@@ -727,7 +727,7 @@ export default function ProjectCaseStudy({
             {project.metrics.map((m) => (
               <div
                 key={m.label}
-                className="impact-card rounded-2xl border border-[#9EB2BE]/16 bg-[#20212B]/45 backdrop-blur-md p-5"
+                className="impact-card rounded-[18px] border border-[#9EB2BE]/[0.16] bg-[#1c1e28]/[0.82] p-5"
               >
                 <p className="text-2xl sm:text-3xl font-bold tracking-tight text-[#FED7A5]">
                   {m.value}
@@ -742,7 +742,7 @@ export default function ProjectCaseStudy({
 
         {/* Publication Benchmark Tables (optional — rendered for Invigilate paper results) */}
         {project.tables?.length > 0 && (
-          <section className="mt-20 border-t border-[#9EB2BE]/14 pt-12 space-y-8">
+          <section className="mt-20 border-t border-[#9EB2BE]/[0.14] pt-12 space-y-8">
             <div>
               <p className="section-kicker font-mono text-xs uppercase tracking-[0.2em] text-[#9EB2BE]">
                 Experimental Results &amp; Benchmarks
@@ -756,18 +756,18 @@ export default function ProjectCaseStudy({
               {project.tables.map((tbl) => (
                 <div
                   key={tbl.id}
-                  className="rounded-2xl border border-[#9EB2BE]/16 bg-[#181a24]/88 overflow-hidden"
+                  className="rounded-2xl border border-[#9EB2BE]/[0.16] bg-[#181a24]/[0.88] overflow-hidden"
                 >
-                  <div className="border-b border-[#9EB2BE]/14 px-5 py-4">
+                  <div className="border-b border-[#9EB2BE]/[0.14] px-5 py-4">
                     <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9EB2BE]">
                       {tbl.kicker}
                     </p>
-                    <p className="mt-1 text-xs text-[#F4EDE2]/62">{tbl.caption}</p>
+                    <p className="mt-1 text-xs text-[#F4EDE2]/[0.62]">{tbl.caption}</p>
                   </div>
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left">
                       <thead>
-                        <tr className="border-b border-[#9EB2BE]/14 bg-[#20212B]/60">
+                        <tr className="border-b border-[#9EB2BE]/[0.14] bg-[#20212B]/60">
                           {tbl.columns.map((col, ci) => (
                             <th
                               key={col}
@@ -795,10 +795,10 @@ export default function ProjectCaseStudy({
                                   ci === 0
                                     ? row.highlight
                                       ? 'font-semibold text-[#FED7A5]'
-                                      : 'font-medium text-[#F4EDE2]/88'
+                                      : 'font-medium text-[#F4EDE2]/[0.88]'
                                     : row.highlight
                                     ? 'text-right font-mono font-semibold text-[#FED7A5]'
-                                    : 'text-right font-mono text-[#F4EDE2]/72'
+                                    : 'text-right font-mono text-[#F4EDE2]/[0.72]'
                                 }`}
                               >
                                 {cell}
@@ -816,11 +816,11 @@ export default function ProjectCaseStudy({
         )}
 
         {/* Previous & Next Case Study Navigation Row */}
-        <section className="mt-20 border-t border-[#9EB2BE]/14 pt-12">
+        <section className="mt-20 border-t border-[#9EB2BE]/[0.14] pt-12">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(250px,315px)_minmax(0,1fr)] md:items-stretch">
             {/* Compact Previous Case Study Card */}
             <div className="flex flex-col">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7ABA1]">
+              <p className="cs-meta-lbl font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7ABA1]">
                 Previous Case Study
               </p>
               <button
@@ -834,9 +834,9 @@ export default function ProjectCaseStudy({
                     height: Math.min(r.width, 780) * (2 / 3),
                   });
                 }}
-                className="group mt-4 flex flex-1 w-full items-center gap-4 rounded-3xl border border-[#9EB2BE]/18 bg-[#1c1e28]/82 backdrop-blur-md px-5 py-6 text-left transition-all duration-300 hover:border-[#FED7A5]/55 hover:bg-[#2D4354]/58"
+                className="group mt-4 flex flex-1 w-full items-center gap-4 rounded-3xl border border-[#9EB2BE]/[0.18] bg-[#1c1e28]/[0.82] backdrop-blur-md px-5 py-6 text-left transition-all duration-300 hover:border-[#FED7A5]/55 hover:bg-[#2D4354]/[0.58]"
               >
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#9EB2BE]/26 text-[#F4EDE2] transition-all duration-300 group-hover:bg-[#FED7A5] group-hover:border-[#FED7A5] group-hover:text-[#20212B]">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#9EB2BE]/[0.26] text-[#F4EDE2] transition-all duration-300 group-hover:bg-[#FED7A5] group-hover:border-[#FED7A5] group-hover:text-[#20212B]">
                   <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
                 </span>
                 <div className="min-w-0">
@@ -846,7 +846,7 @@ export default function ProjectCaseStudy({
                   <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#F4EDE2] truncate">
                     {prevProject.title}
                   </h3>
-                  <p className="mt-0.5 text-xs text-[#F4EDE2]/58 truncate">
+                  <p className="mt-0.5 text-xs text-[#F4EDE2]/[0.58] truncate">
                     {prevProject.category}
                   </p>
                 </div>
@@ -855,7 +855,7 @@ export default function ProjectCaseStudy({
 
             {/* Shifted Main Next Case Study Card */}
             <div className="flex flex-col">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7ABA1]">
+              <p className="cs-meta-lbl font-mono text-[11px] uppercase tracking-[0.18em] text-[#A7ABA1]">
                 Next Case Study
               </p>
               <button
@@ -869,7 +869,7 @@ export default function ProjectCaseStudy({
                     height: Math.min(r.width, 780) * (2 / 3),
                   });
                 }}
-                className="group mt-4 flex flex-1 w-full flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-3xl border border-[#9EB2BE]/18 bg-[#1c1e28]/82 backdrop-blur-md p-6 sm:px-8 sm:py-7 text-left transition-all duration-300 hover:border-[#FED7A5]/55 hover:bg-[#2D4354]/58"
+                className="group mt-4 flex flex-1 w-full flex-col sm:flex-row sm:items-center justify-between gap-6 rounded-3xl border border-[#9EB2BE]/[0.18] bg-[#1c1e28]/[0.82] backdrop-blur-md p-6 sm:px-8 sm:py-7 text-left transition-all duration-300 hover:border-[#FED7A5]/55 hover:bg-[#2D4354]/[0.58]"
               >
                 <div className="min-w-0">
                   <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#9EB2BE]">
@@ -880,7 +880,7 @@ export default function ProjectCaseStudy({
                   </h3>
                   <p className="mt-1 text-sm text-[#F4EDE2]/65">{nextProject.subtitle}</p>
                 </div>
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#9EB2BE]/26 text-[#F4EDE2] transition-all duration-300 group-hover:bg-[#FED7A5] group-hover:border-[#FED7A5] group-hover:text-[#20212B]">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#9EB2BE]/[0.26] text-[#F4EDE2] transition-all duration-300 group-hover:bg-[#FED7A5] group-hover:border-[#FED7A5] group-hover:text-[#20212B]">
                   <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
                 </span>
               </button>
@@ -943,7 +943,7 @@ export default function ProjectCaseStudy({
             <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#9EB2BE] min-w-0 truncate sm:shrink-0 whitespace-nowrap">
               {String(lightbox.idx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')} · {slides[lightbox.idx].tag}
             </span>
-            <span className="hidden sm:inline min-w-0 text-xs text-[#F4EDE2]/72 truncate whitespace-nowrap">
+            <span className="hidden sm:inline min-w-0 text-xs text-[#F4EDE2]/[0.72] truncate whitespace-nowrap">
               {slides[lightbox.idx].caption}
             </span>
             {slides.length > 1 && (

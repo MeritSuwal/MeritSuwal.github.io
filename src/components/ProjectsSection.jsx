@@ -509,11 +509,11 @@ export default function ProjectsSection({
         className={`flip-card-shell relative aspect-[3/2] w-full overflow-hidden rounded-[18px] border bg-[#181a24] transition-[transform,border-color,box-shadow] duration-[450ms] [transition-timing-function:cubic-bezier(0.19,1,0.22,1)] ${
           isActiveTile
             ? 'border-[#FED7A5]/[0.32] shadow-[0_28px_68px_rgba(6,7,12,0.58),0_0_0_1px_rgba(158,103,82,0.16)]'
-            : 'border-[#9EB2BE]/16 shadow-[0_22px_58px_rgba(8,9,14,0.46)]'
+            : 'border-[#9EB2BE]/[0.16] shadow-[0_22px_58px_rgba(8,9,14,0.46)]'
         } ${
           isMorphingLayout
             ? ''
-            : 'group-hover:-translate-y-1.5 group-hover:scale-[1.022] group-hover:border-[#FED7A5]/42 group-hover:shadow-[0_34px_78px_rgba(6,7,12,0.66)]'
+            : 'group-hover:-translate-y-1.5 group-hover:scale-[1.022] group-hover:border-[#FED7A5]/[0.42] group-hover:shadow-[0_34px_78px_rgba(6,7,12,0.66)]'
         }`}
       >
         <div
@@ -586,7 +586,7 @@ export default function ProjectsSection({
               Machine Learning
             </span>
           </h2>
-          <p className="mt-2 max-w-xl text-[15px] text-[#F4EDE2]/62">
+          <p className="mt-2 max-w-xl text-[15px] text-[#F4EDE2]/[0.62]">
             Explore system architectures, model benchmarks, and end-to-end engineering deep dives.
           </p>
         </div>
@@ -619,7 +619,7 @@ export default function ProjectsSection({
               className={`mode-btn relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
                 viewMode === 'tiles'
                   ? 'is-active text-[#F4EDE2] font-semibold'
-                  : 'text-[#F4EDE2]/68 hover:text-[#F4EDE2]'
+                  : 'text-[#F4EDE2]/[0.68] hover:text-[#F4EDE2]'
               }`}
             >
               <Rows3 className="h-3.5 w-3.5" />
@@ -634,7 +634,7 @@ export default function ProjectsSection({
               className={`mode-btn relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
                 viewMode === 'grid'
                   ? 'is-active text-[#F4EDE2] font-semibold'
-                  : 'text-[#F4EDE2]/68 hover:text-[#F4EDE2]'
+                  : 'text-[#F4EDE2]/[0.68] hover:text-[#F4EDE2]'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -714,7 +714,7 @@ export default function ProjectsSection({
                 type="button"
                 aria-label="Previous project"
                 onClick={() => stepBy(-1)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9EB2BE]/22 bg-[#2D4354]/[0.50] text-[#F4EDE2] hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9EB2BE]/[0.22] bg-[#2D4354]/[0.50] text-[#F4EDE2] hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -722,7 +722,7 @@ export default function ProjectsSection({
                 type="button"
                 aria-label="Next project"
                 onClick={() => stepBy(1)}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9EB2BE]/22 bg-[#2D4354]/[0.50] text-[#F4EDE2] hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#9EB2BE]/[0.22] bg-[#2D4354]/[0.50] text-[#F4EDE2] hover:bg-[rgba(104,76,73,0.76)] hover:border-[#FED7A5]/[0.62] hover:text-[#FED7A5] transition-[background-color,border-color,color,opacity] duration-[240ms]"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

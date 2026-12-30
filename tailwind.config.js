@@ -12,7 +12,7 @@ export default {
         umber: '#534145',
         ink: '#F4EDE2',
         mute: 'rgba(244, 237, 226, 0.62)',
-        hair: 'rgba(254, 215, 165, 0.14)',
+        hair: 'rgba(158, 178, 190, 0.14)',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],

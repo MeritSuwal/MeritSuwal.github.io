@@ -91,7 +91,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="mx-auto max-w-[1380px] border-t border-[#9EB2BE]/14 px-6 sm:px-10 py-20 sm:py-28"
+      className="mx-auto max-w-[1360px] border-t border-[#9EB2BE]/[0.14] px-6 sm:px-10 py-[88px]"
     >
       {/* Header Row + GPU Sliding-Thumb Filter Switch */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -108,7 +108,7 @@ export default function SkillsSection() {
             className="mt-2.5 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#F4EDE2]"
             blurPx={10}
           />
-          <p className="mt-2.5 max-w-xl text-sm sm:text-[15px] text-[#F4EDE2]/62">
+          <p className="mt-2.5 max-w-xl text-sm sm:text-[15px] text-[#F4EDE2]/[0.62]">
             Filter by engineering domain or hover any pill to inspect real project benchmarks.
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function SkillsSection() {
                       ? tab.id === 'all'
                         ? 'is-active text-[#20212B] font-semibold'
                         : 'is-active text-[#F4EDE2] font-semibold'
-                      : 'text-[#F4EDE2]/68 hover:text-[#F4EDE2] hover:bg-[#2D4354]/34'
+                      : 'text-[#F4EDE2]/[0.68] hover:text-[#F4EDE2] hover:bg-[#2D4354]/[0.34]'
                   }`}
                 >
                   {tab.label}
