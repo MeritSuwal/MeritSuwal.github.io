@@ -375,7 +375,7 @@
     .loader-domain { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: rgba(244,237,226,0.55); }
 
     /* ================= 2. NAMANDOES-INSPIRED MORPHING NAVBAR ================= */
-    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 70; padding: 12px clamp(14px, 3vw, 24px) 16px; transition: opacity 220ms var(--ease-spring), transform 260ms var(--ease-spring), background 260ms ease; }
+    #navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 70; padding: 12px clamp(14px, 3vw, 24px) 16px; contain: layout style; will-change: transform, opacity; transition: opacity 220ms var(--ease-spring), transform 260ms var(--ease-spring), background 260ms ease; }
     #navbar.is-pill:not(.is-menu-open) { background: linear-gradient(to bottom, rgba(22, 23, 32, 0.76) 0%, rgba(22, 23, 32, 0.28) 65%, transparent 100%); }
     #navbar.is-hidden { opacity: 0; transform: translateY(-12px); pointer-events: none; }
     .nav-shell {
@@ -393,7 +393,7 @@
     .nav-brand:hover svg { transform: translateY(-2px); }
     .nav-clock { font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(244,237,226,0.85); font-variant-numeric: tabular-nums; }
     @media (max-width: 720px) { .nav-clock { display: none; } }
-    .nav-menu-btn { min-height: 40px; padding: 0 16px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); border: 1px solid transparent; transition: all 0.28s var(--ease-spring); }
+    .nav-menu-btn { min-height: 40px; padding: 0 16px; border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); border: 1px solid transparent; transition: color 280ms var(--ease-spring), background-color 280ms var(--ease-spring), border-color 280ms var(--ease-spring), box-shadow 280ms var(--ease-spring); }
     .nav-menu-btn:not(.is-open):hover { color: var(--ink); background: rgba(83, 65, 69, 0.72); border-color: rgba(158, 103, 82, 0.52); box-shadow: 0 6px 20px rgba(83, 65, 69, 0.36); }
     .nav-menu-btn.is-open { color: var(--champagne); background: rgba(158, 103, 82, 0.26); border-color: rgba(254, 215, 165, 0.52); box-shadow: 0 0 24px rgba(158, 103, 82, 0.3); }
 
@@ -605,6 +605,7 @@
     @property --mode-glow { syntax: '<color>'; inherits: true; initial-value: rgba(83, 65, 69, 0.42); }
     .mode-switch {
       box-sizing: border-box;
+      contain: layout style;
       position: relative; display: inline-flex; align-items: center;
       padding: 4px; border-radius: 999px;
       border: 1px solid rgba(158, 178, 190, 0.22);
@@ -624,7 +625,7 @@
     .mode-thumb-track {
       position: absolute; top: 4px; bottom: 4px; left: 4px;
       pointer-events: none;
-      will-change: transform, width;
+      will-change: transform;
     }
     .mode-thumb-track.is-ready {
       transition:
@@ -854,7 +855,7 @@
 
     /* Bottom controls bar */
     .shelf-controls { margin-top: 24px; display: flex; align-items: center; justify-content: space-between; }
-    .shelf-dots { display: flex; align-items: center; gap: 8px; }
+    .shelf-dots { display: flex; align-items: center; gap: 8px; contain: layout style; }
     .shelf-dot {
       height: 6px; width: 6px; border-radius: 999px;
       background-color: rgba(115, 118, 106, 0.55);
@@ -1322,6 +1323,7 @@
     .skills-filter-scroll::-webkit-scrollbar { display: none; }
     .skills-tablist {
       box-sizing: border-box;
+      contain: layout style;
       position: relative; display: inline-flex; align-items: center; padding: 4px;
       border-radius: 999px; border: 1px solid rgba(45, 67, 84, 0.85);
       background: rgba(32, 33, 43, 0.84);
@@ -1356,7 +1358,7 @@
       background: linear-gradient(115deg, var(--thumb-c1) 0%, var(--thumb-c2) 100%);
       border: 1px solid var(--thumb-bdr);
       box-shadow: 0 3px 16px var(--thumb-glow), inset 0 1px 0 rgba(254, 215, 165, 0.16);
-      pointer-events: none; will-change: transform, width;
+      pointer-events: none; will-change: transform;
     }
     .skills-thumb.is-ready {
       transition:
@@ -2364,8 +2366,9 @@
 
     // --- 0. LIVE WEBGL ORGANIC LIQUID SILK + SMALL SUBTLE CURSOR BLOB ---
     let isLoaderActive = true;
-    let projectsMorphing = false, caseMorphing = false, genieActive = false;
-    const isAmbientPaused = () => projectsMorphing || caseMorphing || genieActive || document.hidden;
+    let projectsMorphing = false, caseMorphing = false, genieActive = false, menuOpen = false, lightboxActive = false;
+    const isAmbientPaused = () =>
+      projectsMorphing || caseMorphing || genieActive || menuOpen || lightboxActive || document.hidden;
     (function initAmbientShader() {
       const canvas = document.getElementById('ambient-gl');
       if (!canvas) return;
@@ -3164,7 +3167,7 @@
     const navbar = document.getElementById('navbar');
     const menuOverlay = document.getElementById('menu-overlay');
     const menuToggle = document.getElementById('menu-toggle');
-    let menuOpen = false, lastY = 0;
+    let lastY = 0;
 
     function updateClock() {
       try {
@@ -3189,7 +3192,6 @@
     }, { passive: true });
 
     let activeSection = 'top';
-    let lightboxActive = false;
     function syncOverlayScrollLock() {
       const overlayOpen = menuOpen || genieActive || lightboxActive;
       const sbw = overlayOpen ? Math.max(0, window.innerWidth - document.documentElement.clientWidth) : 0;
@@ -3252,15 +3254,34 @@
     menuToggle.addEventListener('click', () => menuOpen ? closeMenu(true) : openMenu());
 
     const eyeL = document.getElementById('eye-l'), eyeR = document.getElementById('eye-r');
-    window.addEventListener('mousemove', (e) => {
-      const dx = Math.max(-1, Math.min(1, Math.round((e.clientX / window.innerWidth - 0.15) * 2)));
-      const dy = Math.max(-1, Math.min(1, Math.round((e.clientY / window.innerHeight - 0.1) * 2)));
+    let lastDx = 0, lastDy = 0, isBlinking = false, eyeRaf = 0, eyeClientX = 0, eyeClientY = 0;
+    function applyEyePosition() {
+      eyeRaf = 0;
+      if (document.hidden || !eyeL || !eyeR) return;
+      const dx = Math.max(-1, Math.min(1, Math.round((eyeClientX / Math.max(window.innerWidth, 1) - 0.15) * 2)));
+      const dy = Math.max(-1, Math.min(1, Math.round((eyeClientY / Math.max(window.innerHeight, 1) - 0.1) * 2)));
+      if (dx === lastDx && dy === lastDy) return;
+      lastDx = dx; lastDy = dy;
       eyeL.setAttribute('x', 5 + dx); eyeR.setAttribute('x', 9 + dx);
-      eyeL.setAttribute('y', 5 + dy); eyeR.setAttribute('y', 5 + dy);
+      if (!isBlinking) {
+        eyeL.setAttribute('y', 5 + dy); eyeR.setAttribute('y', 5 + dy);
+      }
+    }
+    window.addEventListener('mousemove', (e) => {
+      if (document.hidden) return;
+      eyeClientX = e.clientX; eyeClientY = e.clientY;
+      if (!eyeRaf) eyeRaf = requestAnimationFrame(applyEyePosition);
     }, { passive: true });
     setInterval(() => {
+      if (document.hidden || !eyeL || !eyeR) return;
+      isBlinking = true;
+      eyeL.setAttribute('y', '6'); eyeR.setAttribute('y', '6');
       eyeL.setAttribute('height', '1'); eyeR.setAttribute('height', '1');
-      setTimeout(() => { eyeL.setAttribute('height', '2'); eyeR.setAttribute('height', '2'); }, 150);
+      setTimeout(() => {
+        isBlinking = false;
+        eyeL.setAttribute('y', 5 + lastDy); eyeR.setAttribute('y', 5 + lastDy);
+        eyeL.setAttribute('height', '2'); eyeR.setAttribute('height', '2');
+      }, 150);
     }, 4200);
 
     // --- 3. JOHNTORRES.CO INFINITE 3:2 SHOWCASE CAROUSEL (20% SMALLER) + FLIP TILES/GRID MORPH ---
