@@ -230,7 +230,22 @@
     .genie-label { display: block; font-size: 14px; font-weight: 500; color: var(--ink); transition: color 220ms ease; }
     .genie-input {
       margin-top: 4px; width: 100%; background: transparent; border: none; outline: none;
-      font: inherit; font-size: 14.5px; color: var(--ink); resize: none;
+      font: inherit; font-size: 14.5px; color: var(--ink); caret-color: var(--champagne);
+      color-scheme: dark; resize: none;
+    }
+    .genie-input:-webkit-autofill,
+    .genie-input:-webkit-autofill:hover,
+    .genie-input:-webkit-autofill:focus,
+    .genie-input:-webkit-autofill:active {
+      -webkit-text-fill-color: var(--ink) !important;
+      caret-color: var(--champagne);
+      background-color: transparent !important;
+      transition: background-color 999999s ease-in-out 0s, color 999999s ease-in-out 0s !important;
+    }
+    .genie-input:autofill {
+      background-color: transparent !important;
+      color: var(--ink) !important;
+      filter: none;
     }
     .genie-input:focus-visible { outline: none; }
     .genie-input::placeholder { color: rgba(244, 237, 226, 0.35); }
@@ -600,7 +615,7 @@
     .mode-btn:not(.is-active):hover { color: var(--ink); }
     .mode-btn.is-active { color: var(--ink); font-weight: 600; }
 
-    /* Editorial 2 (125% Pyramid) + 3 (100%) Bento Grid View (Desktop pyramid, Tablet 1-wide+2x2, Mobile 1-col) */
+    /* Unified 6-Column Bento Grid View (Row 1: 3+3 Flagship Aligned With Row 2: 2+2+2, Tablet 1-wide+2x2, Mobile 1-col) */
     #grid-wrap { display: none; padding: 8px 0; }
     #grid-wrap.is-active { display: block; }
     .projects-grid-view {
@@ -610,17 +625,18 @@
     .projects-grid-view .showcase-media { aspect-ratio: 3 / 2; }
     @media (min-width: 1025px) {
       .projects-grid-view {
-        --grid-unit: calc((100% - 48.5px) / 3);
-        display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 24px;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 24px;
       }
       .projects-grid-view .showcase-card {
-        flex: 0 0 var(--grid-unit); width: var(--grid-unit);
+        grid-column: span 2;
       }
       .projects-grid-view .showcase-card:nth-child(-n+2) {
-        flex: 0 0 calc(var(--grid-unit) * 1.25); width: calc(var(--grid-unit) * 1.25);
+        grid-column: span 3;
       }
-      /* 1.25w at 15/8 yields exact (2/3)w height — identical to the 100% (3/2) bottom row! */
-      .projects-grid-view .showcase-card:nth-child(-n+2) .showcase-media { aspect-ratio: 15 / 8; }
+      .projects-grid-view .showcase-card:nth-child(-n+2) .showcase-media { aspect-ratio: 16 / 9; }
       .projects-grid-view .showcase-card:nth-child(1) .showcase-art img { object-position: center 26%; }
       .projects-grid-view .showcase-card:nth-child(2) .showcase-art img { object-position: center 30%; }
     }
@@ -693,7 +709,7 @@
       opacity: 0;
     }
 
-    /* Card Shell — rounded 18px corners & unclipped soft rounded shadow (hover stacks cleanly over active 5% scale!) */
+    /* Card Shell — lightweight GPU ease-in-out hover lift & gentle scale (smooth enter & leave, zero abrupt pop) */
     .showcase-card { position: relative; width: 100%; cursor: pointer; }
     .showcase-media {
       position: relative;
@@ -706,19 +722,23 @@
       border: 1px solid rgba(158, 178, 190, 0.16);
       background: #181a24;
       box-shadow: 0 22px 58px rgba(8, 9, 14, 0.46);
-      transition: transform 450ms var(--ease-expo), border-color 300ms, box-shadow 450ms var(--ease-expo);
+      will-change: transform;
+      transition: transform 380ms cubic-bezier(0.37, 0, 0.23, 1), border-color 320ms cubic-bezier(0.37, 0, 0.23, 1);
     }
     .shelf-slide.is-active .showcase-media {
       border-color: rgba(254, 215, 165, 0.32);
       box-shadow: 0 28px 68px rgba(6, 7, 12, 0.58), 0 0 0 1px rgba(158, 103, 82, 0.16);
     }
     .showcase-card:hover .showcase-media {
-      transform: translate3d(0, -6px, 0) scale(1.022);
-      border-color: rgba(254, 215, 165, 0.42);
-      box-shadow: 0 34px 78px rgba(6, 7, 12, 0.66);
+      transform: translate3d(0, -4px, 0) scale(1.022);
+      border-color: rgba(254, 215, 165, 0.46);
     }
-    .showcase-art { width: 100%; height: 100%; border-radius: inherit; overflow: hidden; transition: transform 700ms var(--ease-expo); }
-    .showcase-card:hover .showcase-art { transform: scale(1.05); }
+    .showcase-art {
+      width: 100%; height: 100%; border-radius: inherit; overflow: hidden;
+      will-change: transform;
+      transition: transform 440ms cubic-bezier(0.37, 0, 0.23, 1);
+    }
+    .showcase-card:hover .showcase-art { transform: scale(1.036); }
 
     /* Pre-baked 240x160 soft-blurred UI thumbnail + subtle frosted glass glaze (ZERO live blur/SVG cost during flight!) */
     .showcase-flight-frost {
@@ -752,7 +772,9 @@
       display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
       padding: 72px 24px 34px;
       background: linear-gradient(to bottom, rgba(32, 33, 43, 0) 0%, rgba(24, 26, 36, 0.72) 48%, rgba(20, 21, 29, 0.96) 100%);
+      transition: transform 380ms cubic-bezier(0.37, 0, 0.23, 1);
     }
+    .showcase-card:hover .showcase-caption { transform: translate3d(0, -2px, 0); }
     .showcase-title { font-size: clamp(19px, 1.45vw, 21px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; color: #F4EDE2; }
     .showcase-cat {
       display: inline-flex; align-items: center; gap: 8px;
@@ -1009,22 +1031,39 @@
       border: 1px solid rgba(158, 178, 190, 0.16); background: #181a24;
       box-shadow: 0 22px 60px rgba(8, 9, 14, 0.45);
       cursor: default;
+      will-change: transform;
+      transition: transform 360ms cubic-bezier(0.37, 0, 0.23, 1), border-color 300ms cubic-bezier(0.37, 0, 0.23, 1);
     }
-    .cs-zoom-hint {
-      position: absolute; top: 12px; right: 12px; z-index: 4; pointer-events: none;
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px; border-radius: 999px;
-      border: 1px solid rgba(158, 178, 190, 0.24);
-      background: rgba(16, 17, 24, 0.78);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: rgba(244, 237, 226, 0.88);
-      opacity: 0; transform: translate3d(0, -4px, 0);
-      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    .cs-slide-frame > :not(.cs-zoom-hint) {
+      transition: transform 420ms cubic-bezier(0.37, 0, 0.23, 1);
+      will-change: transform;
     }
     @media (hover: hover) and (pointer: fine) {
-      .cs-slide-frame:hover .cs-zoom-hint { opacity: 1; transform: translate3d(0, 0, 0); }
+      .cs-slide-frame:hover {
+        transform: translate3d(0, -3px, 0) scale(1.008);
+        border-color: rgba(254, 215, 165, 0.36);
+      }
+      .cs-slide-frame:hover > :not(.cs-zoom-hint) {
+        transform: scale(1.018);
+      }
+    }
+    .cs-zoom-hint {
+      position: absolute; bottom: 14px; left: 50%; z-index: 4; pointer-events: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(254, 215, 165, 0.34);
+      background: rgba(14, 15, 22, 0.90);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(4, 5, 10, 0.55);
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(244, 237, 226, 0.94);
+      opacity: 0; transform: translate3d(-50%, 6px, 0);
+      transition: opacity 280ms cubic-bezier(0.37, 0, 0.23, 1), transform 300ms cubic-bezier(0.37, 0, 0.23, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cs-slide-frame:hover .cs-zoom-hint { opacity: 1; transform: translate3d(-50%, 0, 0); }
     }
     /* Case Study Single-Step Multi-Order FLIP Lightbox */
     #cs-lightbox {
@@ -1683,7 +1722,7 @@
           <div id="genie-error" class="genie-error" role="alert">
             <p>Could not send directly right now (offline or blocked). You can copy my email or open Gmail below.</p>
             <div style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap">
-              <a id="genie-gmail-fallback" href="https://mail.google.com/mail/?view=cm&to=meritssuwal@gmail.com" target="_blank" rel="noreferrer" class="font-mono" style="font-size:11px;color:var(--champagne);text-transform:uppercase;text-decoration:underline">Open in Gmail ↗</a>
+              <a id="genie-gmail-fallback" href="https://mail.google.com/mail/?view=cm&to=meritssuwal@gmail.com" target="_blank" rel="noopener noreferrer" class="font-mono" style="font-size:11px;color:var(--champagne);text-transform:uppercase;text-decoration:underline">Open in Gmail ↗</a>
               <button type="button" class="font-mono" data-copy-email style="font-size:11px;color:var(--ink);text-transform:uppercase">Copy Email</button>
             </div>
           </div>
@@ -1809,16 +1848,16 @@
           </button>
         </div>
         <div class="footer-actions">
-          <a href="resume.pdf" target="_blank" rel="noreferrer" class="inline-ext-link">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span class="inline-ext-label">View Resume</span>
             <span class="inline-ext-arrow" aria-hidden="true">↗</span>
           </a>
-          <a href="https://github.com/MeritSuwal" target="_blank" rel="noreferrer" class="inline-ext-link">
+          <a href="https://github.com/MeritSuwal" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
             <svg class="brand-icon" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51 0-.25-.01-.92-.01-1.8-2.92.63-3.54-1.41-3.54-1.41-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.41-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.34.1-2.78 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.44.21 2.51.1 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.95 0 1.41-.01 2.55-.01 2.9 0 .28.19.61.73.51C19.49 20.58 22.5 16.64 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"/></svg>
             <span class="inline-ext-label">GitHub</span>
           </a>
-          <a href="https://www.linkedin.com/in/merit-ss/" target="_blank" rel="noreferrer" class="inline-ext-link">
+          <a href="https://www.linkedin.com/in/merit-ss/" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
             <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4.5" fill="#0A66C2"/><path fill="#FFFFFF" d="M6.94 8.5a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM5.6 9.8h2.68v8.6H5.6V9.8Zm4.36 0h2.57v1.18h.04c.36-.68 1.23-1.4 2.54-1.4 2.71 0 3.21 1.79 3.21 4.11v4.71h-2.68v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21v4.25H9.96V9.8Z"/></svg>
             <span class="inline-ext-label">LinkedIn</span>
           </a>
@@ -1843,7 +1882,7 @@
         <div class="hero-actions">
           <button type="button" class="btn-primary" id="hero-explore">Explore Projects</button>
           <button type="button" class="btn-secondary is-lg" id="hero-contact">Get in Touch</button>
-          <a href="resume.pdf" target="_blank" rel="noreferrer" class="inline-ext-link" style="margin-left:6px;font-size:14px">
+          <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-ext-link" style="margin-left:6px;font-size:14px">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span class="inline-ext-label">View Resume</span>
             <span class="inline-ext-arrow" aria-hidden="true">↗</span>
@@ -2034,16 +2073,16 @@
           </div>
           <div class="footer-actions">
             <button type="button" class="btn-primary is-compact" id="footer-contact" data-genie-anchor="top-center">Get in Touch</button>
-            <a href="resume.pdf" target="_blank" rel="noreferrer" class="inline-ext-link">
+            <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               <span class="inline-ext-label">View Resume</span>
               <span class="inline-ext-arrow" aria-hidden="true">↗</span>
             </a>
-            <a href="https://github.com/MeritSuwal" target="_blank" rel="noreferrer" class="inline-ext-link">
+            <a href="https://github.com/MeritSuwal" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
               <svg class="brand-icon" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51 0-.25-.01-.92-.01-1.8-2.92.63-3.54-1.41-3.54-1.41-.48-1.21-1.17-1.54-1.17-1.54-.95-.65.07-.64.07-.64 1.05.07 1.61 1.08 1.61 1.08.94 1.61 2.46 1.14 3.06.87.09-.68.37-1.14.67-1.41-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.34.1-2.78 0 0 .88-.28 2.89 1.08a10.05 10.05 0 0 1 5.26 0c2.01-1.36 2.89-1.08 2.89-1.08.57 1.44.21 2.51.1 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.33.71.97.71 1.95 0 1.41-.01 2.55-.01 2.9 0 .28.19.61.73.51C19.49 20.58 22.5 16.64 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"/></svg>
               <span class="inline-ext-label">GitHub</span>
             </a>
-            <a href="https://www.linkedin.com/in/merit-ss/" target="_blank" rel="noreferrer" class="inline-ext-link">
+            <a href="https://www.linkedin.com/in/merit-ss/" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
               <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4.5" fill="#0A66C2"/><path fill="#FFFFFF" d="M6.94 8.5a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12ZM5.6 9.8h2.68v8.6H5.6V9.8Zm4.36 0h2.57v1.18h.04c.36-.68 1.23-1.4 2.54-1.4 2.71 0 3.21 1.79 3.21 4.11v4.71h-2.68v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.09-1.6 2.21v4.25H9.96V9.8Z"/></svg>
               <span class="inline-ext-label">LinkedIn</span>
             </a>
@@ -3029,18 +3068,24 @@
     updateClock();
     setInterval(updateClock, 15000);
 
+    function syncNavbarPillState() {
+      const y = window.scrollY;
+      if (y < 48) navbar.classList.remove('is-hidden', 'is-pill');
+      else if (!menuOpen) navbar.classList.add('is-pill');
+    }
+
     window.addEventListener('scroll', () => {
       const y = window.scrollY;
+      syncNavbarPillState();
       if (menuOpen || projectsMorphing) { lastY = y; return; }
       const delta = y - lastY;
-      if (y < 48) navbar.classList.remove('is-hidden', 'is-pill');
-      else {
-        navbar.classList.add('is-pill');
+      if (y >= 48) {
         if (delta > 6 && y > 96) navbar.classList.add('is-hidden');
         else if (delta < -6) navbar.classList.remove('is-hidden');
       }
       lastY = y;
     }, { passive: true });
+    window.addEventListener('resize', syncNavbarPillState, { passive: true });
 
     let activeSection = 'top';
     let lightboxActive = false;
@@ -3101,6 +3146,7 @@
       menuToggle.setAttribute('aria-expanded', 'false');
       menuToggle.textContent = 'MENU';
       navbar.classList.remove('is-menu-open');
+      syncNavbarPillState();
       if (restoreFocus) menuToggle.focus({ preventScroll: true });
     }
     menuToggle.addEventListener('click', () => menuOpen ? closeMenu(true) : openMenu());
@@ -3721,10 +3767,14 @@
       }
     });
 
+    let lastShelfStepAt = 0;
     function stepShelf(delta) {
       if (viewMode !== 'tiles') return;
+      const now = performance.now();
+      if (now - lastShelfStepAt < 180) return;
+      lastShelfStepAt = now;
       rebaseShelfToMiddle(true);
-      virtualIdx += delta;
+      virtualIdx = Math.max(1, Math.min(extended.length - 2, virtualIdx + delta));
       updateTrack(true);
     }
     document.getElementById('shelf-prev').addEventListener('click', () => stepShelf(-1));
@@ -3839,12 +3889,12 @@
                 <span class="cs-share-tip" id="cs-share-tip" aria-hidden="true">Copy link</span>
               </div>
               ${p.paperUrl ? `
-                <a href="${p.paperUrl}" target="_blank" rel="noreferrer" class="inline-ext-link">
+                <a href="${p.paperUrl}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                   <span class="inline-ext-label">Preprint PDF</span>
                   <span class="inline-ext-arrow" aria-hidden="true">↗</span>
                 </a>` : ''}
-              <a href="${p.repoUrl}" target="_blank" rel="noreferrer" class="cs-repo-btn">
+              <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="cs-repo-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                 <span>View Repository</span>
               </a>
@@ -3910,7 +3960,7 @@
                       <div class="cs-eq-math">${p.paperMeta.equation}</div>
                       <div class="cs-eq-note">${p.paperMeta.equationNote}</div>
                     </div>` : ''}
-                  ${p.paperUrl ? `<a href="${p.paperUrl}" target="_blank" rel="noreferrer" class="cs-paper-link">Open Full Preprint PDF ↗</a>` : ''}
+                  ${p.paperUrl ? `<a href="${p.paperUrl}" target="_blank" rel="noopener noreferrer" class="cs-paper-link">Open Full Preprint PDF ↗</a>` : ''}
                 </div>` : ''}
             </div>
             <div>
@@ -4111,24 +4161,23 @@
       origin: null, target: null, hiddenFrame: null
     };
 
-    // Multi-order C2 fluid open equation: 5th-order Quintic Smootherstep + 2nd-order Critically-Damped Spring (w = 8.2)
+    // Smooth C2 Ease-In-Out grow curve (65% Quintic Smootherstep + 35% Cubic Ease-In-Out):
+    // Zero initial velocity at rest (no abrupt pop), crisp fluid growth through the middle, silky deceleration at rest.
     function evalMultiOrderOpen(u) {
       if (u <= 0) return 0;
       if (u >= 1) return 1;
       const quintic = u * u * u * (u * (u * 6 - 15) + 10);
-      const w = 8.2;
-      const norm = 1 - (1 + w) * Math.exp(-w);
-      const damped = (1 - (1 + w * u) * Math.exp(-w * u)) / norm;
-      return 0.28 * quintic + 0.72 * damped;
+      const cubicInOut = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      return 0.65 * quintic + 0.35 * cubicInOut;
     }
 
-    // Multi-order retract equation: 5th-order Quintic Smootherstep + 4th-order Quartic Deceleration
+    // Matching smooth C2 retract curve so closing shrinks the picture seamlessly back into its card slot
     function evalMultiOrderClose(u) {
       if (u <= 0) return 0;
       if (u >= 1) return 1;
       const quintic = u * u * u * (u * (u * 6 - 15) + 10);
-      const quartic = 1 - Math.pow(1 - u, 4);
-      return 0.40 * quintic + 0.60 * quartic;
+      const cubicInOut = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+      return 0.55 * quintic + 0.45 * cubicInOut;
     }
 
     function computeLbTargetRect() {
@@ -4210,6 +4259,8 @@
       csLbStage.style.width = `${target.width}px`;
       csLbStage.style.height = `${target.height}px`;
       renderLbSlideContent();
+      // Keep source frame visible until frame-0 of #cs-lb-stage paints directly on top (zero flicker)
+      if (lbState.hiddenFrame) lbState.hiddenFrame.style.opacity = '';
 
       lightboxActive = true;
       syncOverlayScrollLock();
@@ -4218,21 +4269,28 @@
 
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
+        if (lbState.hiddenFrame) lbState.hiddenFrame.style.opacity = '0';
         lbState.progress = 1;
         applyLbFrame(1);
         return;
       }
       applyLbFrame(0);
-      const duration = 380;
-      const t0 = performance.now();
-      const tick = (now) => {
-        const u = Math.min(1, (now - t0) / duration);
-        const p = evalMultiOrderOpen(u);
-        lbState.progress = p;
-        applyLbFrame(p);
-        if (u < 1) lbState.raf = requestAnimationFrame(tick);
-      };
-      lbState.raf = requestAnimationFrame(tick);
+      void csLbStage.offsetWidth;
+      const duration = 440;
+      // Double-rAF handoff guarantees frame 0 paints pixel-identical over the clicked slide before smooth growth starts
+      lbState.raf = requestAnimationFrame(() => {
+        if (lbState.hiddenFrame) lbState.hiddenFrame.style.opacity = '0';
+        let t0 = 0;
+        const tick = (now) => {
+          if (!t0) t0 = now;
+          const u = Math.min(1, (now - t0) / duration);
+          const p = evalMultiOrderOpen(u);
+          lbState.progress = p;
+          applyLbFrame(p);
+          if (u < 1) lbState.raf = requestAnimationFrame(tick);
+        };
+        lbState.raf = requestAnimationFrame(tick);
+      });
     }
 
     function stepCaseLightbox(delta) {
@@ -4272,9 +4330,10 @@
       lbState.open = false;
       lbState.mode = 'close';
       const startP = lbState.progress;
-      const duration = Math.max(170, Math.round(290 * Math.max(0.45, startP)));
-      const t0 = performance.now();
+      const duration = Math.max(200, Math.round(340 * Math.max(0.45, startP)));
+      let t0 = 0;
       const tick = (now) => {
+        if (!t0) t0 = now;
         const u = Math.min(1, (now - t0) / duration);
         const p = startP * (1 - evalMultiOrderClose(u));
         lbState.progress = p;
@@ -4473,7 +4532,8 @@
         }
         const destY = getSectionScrollY(targetId);
         smoothScroller.scrollTo(destY, { immediate: true });
-        if (destY < 48) navbar.classList.remove('is-hidden', 'is-pill');
+        syncNavbarPillState();
+        navbar.classList.remove('is-hidden');
         updateMenuActiveIndicator();
       };
 
@@ -4503,9 +4563,13 @@
     }
 
     function syncProjectRouteFromHash() {
+      if (genieState.open || genieActive) closeGenieModal(true);
+      if (menuOpen) closeMenu(false);
+      if (lbState.mounted) closeCaseLightbox(true);
       const pid = getHashProjectId();
       if (pid) openProjectImmediate(pid);
       else if (caseView.classList.contains('is-active')) closeProject('projects', false, false);
+      syncNavbarPillState();
     }
     window.addEventListener('popstate', syncProjectRouteFromHash);
     window.addEventListener('hashchange', syncProjectRouteFromHash);
@@ -4783,36 +4847,18 @@
       genieState.lastNow = 0;
 
       // Re-measure live trigger button (Genie flight anchor).
-      // Footer trigger (data-genie-anchor="top-center") rests horizontally centered & cleanly ABOVE the pill
-      // so the Genie funnel emerges strictly upward from the pill's top-center point without dipping through it.
+      // Always flex-center the resting modal cleanly inside #genie-modal on every viewport & trigger
+      // (Hero AND Footer) so header, CLOSE ×, fields, and CTA never clip; originRect stays strictly the Genie flight anchor.
       genieState.origin = gLiveOrigin();
       const forceTopCenter = genieState.triggerEl?.dataset?.genieAnchor === 'top-center';
       genieState.forceVertical = forceTopCenter;
 
-      const vw = window.innerWidth, vh = window.innerHeight;
-      if (forceTopCenter && genieState.origin.top >= 320) {
-        const dialogW = Math.min(540, vw - 32);
-        const originCenterX = genieState.origin.left + genieState.origin.width / 2;
-        const centeredLeft = Math.max(
-          16,
-          Math.min(vw - dialogW - 16, Math.round(originCenterX - dialogW / 2))
-        );
-        const liftGap = genieState.origin.top >= 640 ? 34 : 24;
-        const availAbove = Math.max(280, Math.round(genieState.origin.top - liftGap - 16));
-        genieDialog.style.position = 'fixed';
-        genieDialog.style.width = `${dialogW}px`;
-        genieDialog.style.left = `${centeredLeft}px`;
-        genieDialog.style.top = 'auto';
-        genieDialog.style.bottom = `${Math.round(vh - genieState.origin.top + liftGap)}px`;
-        genieDialog.style.maxHeight = `${Math.min(720, availAbove)}px`;
-      } else {
-        genieDialog.style.position = '';
-        genieDialog.style.width = '';
-        genieDialog.style.left = '';
-        genieDialog.style.top = '';
-        genieDialog.style.bottom = '';
-        genieDialog.style.maxHeight = '';
-      }
+      genieDialog.style.position = '';
+      genieDialog.style.width = '';
+      genieDialog.style.left = '';
+      genieDialog.style.top = '';
+      genieDialog.style.bottom = '';
+      genieDialog.style.maxHeight = '';
 
       genieState.target = gNormRect(genieDialog.getBoundingClientRect());
       if (!reduced) {
@@ -4883,6 +4929,7 @@
           genieActive = false;
           syncOverlayScrollLock();
           smoothScroller.setLocked(false);
+          syncNavbarPillState();
           if (genieState.prevFocus && genieState.prevFocus.isConnected && typeof genieState.prevFocus.focus === 'function') {
             genieState.prevFocus.focus({ preventScroll: true });
           }
@@ -4925,17 +4972,34 @@
       runGenieAnim(1);
     }
 
-    function closeGenieModal() {
-      if (!genieState.open) return;
+    function closeGenieModal(immediate = false) {
+      if (!genieState.open && !genieActive) return;
       genieState.open = false;
+      if (immediate === true) {
+        if (genieState.rafId) { cancelAnimationFrame(genieState.rafId); genieState.rafId = 0; }
+        genieState.t = 0; genieState.direction = 0;
+        const ctx = genieCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, genieCanvas.width, genieCanvas.height);
+        genieCanvas.style.display = 'none';
+        genieDialog.style.opacity = '';
+        genieDialog.style.pointerEvents = '';
+        genieBackdrop.style.opacity = '0';
+        genieModal.classList.remove('is-mounted', 'is-ready');
+        genieActive = false;
+        syncOverlayScrollLock();
+        smoothScroller.setLocked(false);
+        syncNavbarPillState();
+        genieState.prevFocus = null;
+        return;
+      }
       // Interrupt-safe: reverses smoothly from current genieState.t back into live triggerEl!
       runGenieAnim(-1);
     }
 
-    document.getElementById('genie-backdrop').addEventListener('click', closeGenieModal);
-    document.getElementById('genie-close-btn').addEventListener('click', closeGenieModal);
-    document.getElementById('genie-dot-close').addEventListener('click', closeGenieModal);
-    document.getElementById('genie-done-btn').addEventListener('click', closeGenieModal);
+    document.getElementById('genie-backdrop').addEventListener('click', () => closeGenieModal(false));
+    document.getElementById('genie-close-btn').addEventListener('click', () => closeGenieModal(false));
+    document.getElementById('genie-dot-close').addEventListener('click', () => closeGenieModal(false));
+    document.getElementById('genie-done-btn').addEventListener('click', () => closeGenieModal(false));
     document.getElementById('genie-edit-again').addEventListener('click', () => {
       genieSuccess.style.display = 'none';
       genieForm.style.display = 'block';
@@ -5025,7 +5089,8 @@
             message: msg,
             _subject: inquirySubject,
             _replyto: email,
-            _template: 'table'
+            _template: 'table',
+            _honey: ''
           }, 12000);
           const fsOk = backup.ok && backup.data && (backup.data.success === true || backup.data.success === 'true');
           if (fsOk) delivered = true;
