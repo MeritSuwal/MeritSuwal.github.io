@@ -729,7 +729,7 @@
       transition: transform 680ms var(--ease-expo);
     }
     .shelf-track.no-anim,
-    .shelf-track.no-anim * { transition: none !important; }
+    .shelf-track.no-anim > .shelf-slide { transition: none !important; }
     .shelf-slide {
       position: relative;
       z-index: 1;
@@ -746,7 +746,6 @@
       opacity: 1;
     }
     .shelf-slide:hover { opacity: 1; }
-    .shelf-track.no-anim .shelf-slide { transition: none !important; }
 
     /* Whisper-level dim veil on unselected shelf tiles (active card pops while neighbors stay legible) */
     .shelf-slide .showcase-media::after {
@@ -3323,7 +3322,7 @@
       shelfDots.querySelectorAll('.shelf-dot').forEach((d, i) => d.classList.toggle('is-active', i === real));
     }
 
-    function updateTrack(animate = true) {
+    function updateTrack(animate = true, { keepNoAnim = false } = {}) {
       shelfTrack.classList.toggle('no-anim', !animate);
       const x = insetX - virtualIdx * (cardW + GAP) + dragOffset;
       shelfTrack.style.transform = `translate3d(${x}px, 0, 0)`;
@@ -3332,6 +3331,10 @@
         slides[i].classList.toggle('is-active', i === virtualIdx);
       }
       updateDots();
+      if (!animate && !drag.active && !keepNoAnim) {
+        void shelfTrack.offsetWidth;
+        shelfTrack.classList.remove('no-anim');
+      }
     }
 
     function hexToRgba(hex, alpha) {
@@ -3852,10 +3855,12 @@
         } catch {}
       }
       virtualIdx = norm;
-      updateTrack(false);
-      if (rebasedTx !== null) shelfTrack.style.transform = `translate3d(${rebasedTx.toFixed(2)}px, 0, 0)`;
-      void shelfTrack.offsetWidth;
-      shelfTrack.classList.remove('no-anim');
+      updateTrack(false, { keepNoAnim: rebasedTx !== null });
+      if (rebasedTx !== null) {
+        shelfTrack.style.transform = `translate3d(${rebasedTx.toFixed(2)}px, 0, 0)`;
+        void shelfTrack.offsetWidth;
+        shelfTrack.classList.remove('no-anim');
+      }
     }
 
     shelfTrack.addEventListener('transitionend', (e) => {
