@@ -113,7 +113,7 @@
     #genie-modal {
       position: fixed; inset: 0; z-index: 130;
       display: none; align-items: center; justify-content: center;
-      padding: 20px;
+      padding: 16px 20px;
     }
     #genie-modal.is-mounted { display: flex; }
     .genie-backdrop {
@@ -130,7 +130,9 @@
     }
     .genie-dialog {
       position: relative; z-index: 10;
-      width: 100%; max-width: 540px; max-height: min(88vh, 780px);
+      width: 100%; max-width: 540px;
+      max-height: min(88vh, 780px);
+      max-height: min(88dvh, calc(100dvh - 32px), 780px);
       display: flex; flex-direction: column; overflow: hidden;
       border-radius: 24px;
       border: 1px solid rgba(158, 178, 190, 0.22);
@@ -180,30 +182,53 @@
     .genie-close-pill .gx-icon { display: inline-block; transition: transform 0.3s var(--ease-expo); }
     .genie-close-pill:hover .gx-icon { transform: rotate(90deg); }
 
-    .genie-body {
-      flex: 1; min-height: 0;
-      overflow-y: auto; overscroll-behavior: contain; padding: 14px 24px 20px;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(115, 118, 106, 0.45) transparent;
-    }
-    @media (min-width: 640px) {
-      .genie-head { padding: 16px 32px 11px; }
-      .genie-body { padding: 14px 32px 22px; }
-    }
-    .genie-body::-webkit-scrollbar { width: 5px; }
-    .genie-body::-webkit-scrollbar-track { background: transparent; margin: 10px 0; }
-    .genie-body::-webkit-scrollbar-thumb {
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(45, 67, 84, 0.78) 0%, rgba(115, 118, 106, 0.56) 100%);
-    }
-    .genie-body::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(180deg, rgba(158, 178, 190, 0.58) 0%, rgba(115, 118, 106, 0.72) 100%);
+    .genie-title-wrap {
+      flex-shrink: 0;
+      padding: 14px 24px 12px;
     }
     .genie-title {
       font-size: clamp(1.75rem, 3.8vw, 2.35rem); font-weight: 500;
       line-height: 1.04; letter-spacing: -0.03em; color: var(--ink);
     }
-    .genie-form { margin-top: 14px; }
+    .genie-form {
+      flex: 1 1 auto; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+    .genie-fields-scroll,
+    .genie-success-scroll {
+      flex: 1 1 auto; min-height: 0;
+      overflow-y: auto; overscroll-behavior: contain;
+      padding: 2px 24px 12px;
+    }
+    .genie-fields-scroll::-webkit-scrollbar,
+    .genie-success-scroll::-webkit-scrollbar { width: 4px; }
+    .genie-fields-scroll::-webkit-scrollbar-button,
+    .genie-success-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    .genie-fields-scroll::-webkit-scrollbar-track,
+    .genie-success-scroll::-webkit-scrollbar-track { background: transparent; margin: 6px 0; }
+    .genie-fields-scroll::-webkit-scrollbar-thumb,
+    .genie-success-scroll::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: rgba(158, 178, 190, 0.24);
+      transition: background-color 180ms ease;
+    }
+    .genie-fields-scroll::-webkit-scrollbar-thumb:hover,
+    .genie-success-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(254, 215, 165, 0.48);
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      .genie-fields-scroll,
+      .genie-success-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(158, 178, 190, 0.28) transparent;
+      }
+    }
+    @media (min-width: 640px) {
+      .genie-head { padding: 16px 32px 11px; }
+      .genie-title-wrap { padding: 14px 32px 12px; }
+      .genie-fields-scroll,
+      .genie-success-scroll { padding: 2px 32px 14px; }
+    }
     .genie-field {
       position: relative;
       display: flex; align-items: flex-start; gap: 18px;
@@ -267,7 +292,16 @@
       transition: opacity 380ms var(--ease-expo), transform 380ms var(--ease-expo);
     }
     #genie-modal.is-ready .genie-stagger { opacity: 1; transform: translate3d(0, 0, 0); }
-    .genie-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .genie-actions {
+      flex-shrink: 0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 24px 18px;
+      background: rgba(24, 25, 34, 0.98);
+      border-top: 1px solid rgba(158, 178, 190, 0.12);
+    }
+    @media (min-width: 640px) {
+      .genie-actions { padding: 14px 32px 20px; }
+    }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--obsidian);
@@ -1704,12 +1738,14 @@
           <span>Close</span><span class="gx-icon">×</span>
         </button>
       </div>
-      <div class="genie-body" id="genie-body">
+      <div class="genie-title-wrap">
         <h2 id="genie-title" class="genie-title">
           Let’s start a <br />project <br /><span class="font-serif" style="font-style:italic;font-weight:400;color:var(--champagne)">together</span>
         </h2>
+      </div>
 
-        <form id="genie-form" class="genie-form">
+      <form id="genie-form" class="genie-form">
+        <div class="genie-fields-scroll" id="genie-fields-scroll">
           <input type="checkbox" id="gf-botcheck" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
           <label class="genie-field genie-stagger" style="transition-delay:30ms">
             <span class="genie-num">01</span>
@@ -1754,17 +1790,19 @@
               <button type="button" class="font-mono" data-copy-email style="font-size:11px;color:var(--ink);text-transform:uppercase">Copy Email</button>
             </div>
           </div>
+        </div>
 
-          <div class="genie-actions genie-stagger" style="transition-delay:225ms">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <a href="mailto:meritssuwal@gmail.com" class="font-mono" style="font-size:12px;color:rgba(244,237,226,0.55)">meritssuwal@gmail.com</a>
-              <button type="button" class="copy-chip" data-copy-email aria-label="Copy email address">Copy</button>
-            </div>
-            <button type="submit" class="btn-primary" id="genie-submit-btn" style="padding:11px 22px">Send Message</button>
+        <div class="genie-actions genie-stagger" style="transition-delay:225ms">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <a href="mailto:meritssuwal@gmail.com" class="font-mono" style="font-size:12px;color:rgba(244,237,226,0.55)">meritssuwal@gmail.com</a>
+            <button type="button" class="copy-chip" data-copy-email aria-label="Copy email address">Copy</button>
           </div>
-        </form>
+          <button type="submit" class="btn-primary" id="genie-submit-btn" style="padding:11px 22px">Send Message</button>
+        </div>
+      </form>
 
-        <div id="genie-success" style="display:none;margin-top:28px;padding:24px;border-radius:18px;border:1px solid rgba(158,178,190,0.24);background:rgba(45,67,84,0.36)">
+      <div id="genie-success" class="genie-success-scroll" style="display:none">
+        <div style="margin-top:10px;padding:24px;border-radius:18px;border:1px solid rgba(158,178,190,0.24);background:rgba(45,67,84,0.36)">
           <div style="width:40px;height:40px;border-radius:50%;background:var(--champagne);color:var(--obsidian);display:grid;place-items:center;font-weight:700">✓</div>
           <h3 style="margin-top:14px;font-size:20px;font-weight:600">Message sent!</h3>
           <p style="margin-top:8px;font-size:14px;line-height:1.65;color:var(--mute)">
@@ -4913,35 +4951,24 @@
       };
     }
 
-    function runGenieAnim(dir) {
-      if (genieState.rafId) { cancelAnimationFrame(genieState.rafId); genieState.rafId = 0; }
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      genieState.direction = dir;
-      genieState.lastNow = 0;
-
-      // Re-measure live trigger button (Genie flight anchor).
-      // Footer trigger (data-genie-anchor="top-center") rests horizontally centered & cleanly ABOVE the pill
-      // so the Genie funnel emerges strictly upward from the pill's top-center point without dipping through it.
-      genieState.origin = gLiveOrigin();
-      const forceTopCenter = genieState.triggerEl?.dataset?.genieAnchor === 'top-center';
-      genieState.forceVertical = forceTopCenter;
-
+    function applyGenieDialogPlacement(origin, forceTopCenter) {
       const vw = window.innerWidth, vh = window.innerHeight;
-      if (forceTopCenter && genieState.origin.top >= 320) {
+      const liftGap = origin.top >= 640 ? 34 : 24;
+      const rawBottom = Math.round(vh - origin.top + liftGap);
+      const rawAvailAbove = Math.round(vh - rawBottom - 16);
+      if (forceTopCenter && rawBottom >= 16 && rawAvailAbove >= 380) {
         const dialogW = Math.min(540, vw - 32);
-        const originCenterX = genieState.origin.left + genieState.origin.width / 2;
+        const originCenterX = origin.left + origin.width / 2;
         const centeredLeft = Math.max(
           16,
           Math.min(vw - dialogW - 16, Math.round(originCenterX - dialogW / 2))
         );
-        const liftGap = genieState.origin.top >= 640 ? 34 : 24;
-        const availAbove = Math.max(280, Math.round(genieState.origin.top - liftGap - 16));
         genieDialog.style.position = 'fixed';
         genieDialog.style.width = `${dialogW}px`;
         genieDialog.style.left = `${centeredLeft}px`;
         genieDialog.style.top = 'auto';
-        genieDialog.style.bottom = `${Math.round(vh - genieState.origin.top + liftGap)}px`;
-        genieDialog.style.maxHeight = `${Math.min(720, availAbove)}px`;
+        genieDialog.style.bottom = `${rawBottom}px`;
+        genieDialog.style.maxHeight = `${Math.min(720, rawAvailAbove)}px`;
       } else {
         genieDialog.style.position = '';
         genieDialog.style.width = '';
@@ -4950,6 +4977,21 @@
         genieDialog.style.bottom = '';
         genieDialog.style.maxHeight = '';
       }
+    }
+
+    function runGenieAnim(dir) {
+      if (genieState.rafId) { cancelAnimationFrame(genieState.rafId); genieState.rafId = 0; }
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      genieState.direction = dir;
+      genieState.lastNow = 0;
+
+      // Re-measure live trigger button (Genie flight anchor).
+      // Footer trigger (data-genie-anchor="top-center") rests horizontally centered & cleanly ABOVE the pill
+      // while strictly clamping maxHeight so .genie-head never clips past top >= 16px on any viewport.
+      genieState.origin = gLiveOrigin();
+      const forceTopCenter = genieState.triggerEl?.dataset?.genieAnchor === 'top-center';
+      genieState.forceVertical = forceTopCenter;
+      applyGenieDialogPlacement(genieState.origin, forceTopCenter);
 
       genieState.target = gNormRect(genieDialog.getBoundingClientRect());
       if (!reduced) {
@@ -5031,11 +5073,17 @@
       genieState.rafId = requestAnimationFrame(step);
     }
 
-    const genieBody = document.getElementById('genie-body');
+    const genieFieldsScroll = document.getElementById('genie-fields-scroll');
     const genieError = document.getElementById('genie-error');
     const genieSubmitBtn = document.getElementById('genie-submit-btn');
     const genieGmailFallback = document.getElementById('genie-gmail-fallback');
     let genieWasSubmitted = false;
+
+    window.addEventListener('resize', () => {
+      if (!genieState.open || !genieActive) return;
+      genieState.origin = gLiveOrigin();
+      applyGenieDialogPlacement(genieState.origin, genieState.forceVertical);
+    }, { passive: true });
 
     function openGenieModal(triggerEl) {
       genieState.prevFocus = triggerEl || document.activeElement;
@@ -5047,7 +5095,7 @@
       }
       if (genieError) genieError.style.display = 'none';
       if (genieSubmitBtn) { genieSubmitBtn.disabled = false; genieSubmitBtn.textContent = 'Send Message'; }
-      genieForm.style.display = 'block';
+      genieForm.style.display = '';
       genieSuccess.style.display = 'none';
       genieState.open = true;
       genieActive = true;
@@ -5055,9 +5103,9 @@
       smoothScroller.setLocked(true);
       genieModal.classList.add('is-mounted');
       // Must reset scrollTop AFTER #genie-modal becomes display:flex (setting it while display:none is a no-op!)
-      if (genieBody) {
-        genieBody.scrollTop = 0;
-        requestAnimationFrame(() => { genieBody.scrollTop = 0; });
+      if (genieFieldsScroll) {
+        genieFieldsScroll.scrollTop = 0;
+        requestAnimationFrame(() => { genieFieldsScroll.scrollTop = 0; });
       }
       runGenieAnim(1);
     }
@@ -5075,7 +5123,8 @@
     document.getElementById('genie-done-btn').addEventListener('click', closeGenieModal);
     document.getElementById('genie-edit-again').addEventListener('click', () => {
       genieSuccess.style.display = 'none';
-      genieForm.style.display = 'block';
+      genieForm.style.display = '';
+      if (genieFieldsScroll) genieFieldsScroll.scrollTop = 0;
     });
 
     // One-click Copy Email with instant "Copied ✓" feedback across Contact modal, Menu & Footer
